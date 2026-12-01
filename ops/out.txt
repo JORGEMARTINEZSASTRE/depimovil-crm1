@@ -1,6 +1,42 @@
-# run 03534df734cb 2026-12-01T21:04:03Z
-active
-web -> 200
-Dec 01 21:04:03 ubuntu-4gb-hel1-3 systemd[1]: Started depimovil-app.service - DepiMóvil App.
+# run cbee24c5ea76 2026-12-01T21:13:03Z
+=== rutas de estado/confirmar
+886:app.post('/api/admin/bookings/confirm-group', admin, (req, res) => {
+=== usos de sendWa
+957:      await sendWa(d.phone, extensionText(d.user_name));
+981:const WA = { url: process.env.EVOLUTION_URL, key: process.env.EVOLUTION_KEY, inst: process.env.EVOLUTION_INST };
+990:const sendWa = async (phone, text) => {
+991:  const r = await fetch(`${WA.url}/message/sendText/${WA.inst}`, {
+1014:        await sendWa(r.phone, text);
+=== env (solo nombres y si tienen valor)
+Environment=<set>
+NODE_ENV=<set>
+SESSION_SECRET=<set>
+=== front: confirmar
+176:.ag-c.confirmed{background:var(--accent-light);color:var(--secondary);box-shadow:inset 0 0 0 1.5px var(--accent)}
+332:  pending: ['Seña pendiente', 'badge-pending'], confirmed: ['Confirmada', 'badge-available'], delivered: ['Equipo entregado', 'badge-booked'],
+415:function waClick(type) {
+421:  if (confirmNow) body.status = 'confirmed';
+430:  api(`/api/admin/bookings/${id}`, { method: 'PATCH', body: { status: 'confirmed' } })
+527:  return 'https://wa.me/' + p + '?text=' + encodeURIComponent(text);
+1015:      <div class="cal-legend">${dot('free', 'Libre')}${dot('pending', STATUS.pending[0])}${dot('confirmed', 'Confirmada')}${dot('delivered', 'Entregado')}${dot('done', 'Devuelto')}${dot('blocked', 'Bloqueado')}</div>
+1148:    <button class="btn btn-outline" style="margin-top:1rem" onclick="sure(this,()=>setStatus(${b.id},'cancelled',true))">Desbloquear</button>`);
+1155:  const waA = (type, label, extra = '') => `<a class="btn-ghost wa" data-wa="${type}" href="#" target="_blank" rel="noopener" onclick="waClick('${type}')" style="text-decoration:none;border-radius:8px${extra}">${label}</a>`;
+1163:  const step = { pending: senaOn() ? null : ['confirmed', 'Confirmar reserva'], confirmed: ['delivered', 'Marcar equipo entregado'], delivered: ['done', 'Marcar equipo devuelto'], cancelled: ['pending', 'Reactivar reserva'] }[b.status];
+1216:    ${step ? `<button class="btn btn-primary" style="margin-top:1rem" onclick="setStatus(${b.id},'${step[0]}')">${step[1]}</button>` : ''}
+1233:    ${['cancelled', 'done'].includes(b.status) ? '' : `<button class="btn btn-danger" style="margin-top:1.5rem" onclick="sure(this,()=>setStatus(${b.id},'cancelled'))">Cancelar reserva${multi ? ' completa' : ''}</button>`}`);
+1246:const setStatus = (id, status, close) => bookingAction(() => api(`/api/admin/bookings/${id}`, { method: 'PATCH', body: { status } }), null, close);
+=== reservas recientes
+[{"id":18,"name":"JORGE MARTINEZ","phone":"+59892289696","role":"operadora","date":"2026-12-12","status":"confirmed","by_operator":1,"created_at":"2026-12-01 21:09:59"}]
+users,sqlite_sequence,machines,bookings,settings,packages,payments,booking_days,reminders_sent,extension_proposals
+=== logs
+Dec 01 20:38:03 ubuntu-4gb-hel1-3 systemd[1]: Stopping depimovil-app.service - DepiMóvil App...
+Dec 01 20:38:03 ubuntu-4gb-hel1-3 node[200712]: DepiMóvil app → http://localhost:3005
+Dec 01 20:59:03 ubuntu-4gb-hel1-3 systemd[1]: Stopping depimovil-app.service - DepiMóvil App...
+Dec 01 20:59:03 ubuntu-4gb-hel1-3 node[313192]: DepiMóvil app → http://localhost:3005
+Dec 01 21:00:03 ubuntu-4gb-hel1-3 systemd[1]: Stopping depimovil-app.service - DepiMóvil App...
+Dec 01 21:00:03 ubuntu-4gb-hel1-3 node[318612]: DepiMóvil app → http://localhost:3005
+Dec 01 21:04:03 ubuntu-4gb-hel1-3 systemd[1]: Stopping depimovil-app.service - DepiMóvil App...
 Dec 01 21:04:04 ubuntu-4gb-hel1-3 node[340077]: DepiMóvil app → http://localhost:3005
+=== evolution
+wa.depimovil.live -> 200
 # exit 0
