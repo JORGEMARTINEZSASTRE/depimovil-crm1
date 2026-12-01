@@ -1,22 +1,4 @@
-# run 9b4ea4a5adbd 2026-12-01T20:40:03Z
-12:const dataDir = process.env.DATA_DIR || path.join(__dirname, 'data');
-db=/var/www/apps/depimovil-app/backups/v4-20261115-234636/depimovil.sqlite3
-/var/www/apps/depimovil-app/node_modules/better-sqlite3/lib/methods/wrappers.js:5
-	return this[cppdb].prepare(sql, this, false);
-	                   ^
-
-SqliteError: no such column: b.date_to
-    at Database.prepare (/var/www/apps/depimovil-app/node_modules/better-sqlite3/lib/methods/wrappers.js:5:21)
-    at [eval]:3:15
-    at runScriptInThisContext (node:internal/vm:209:10)
-    at node:internal/process/execution:446:12
-    at [eval]-wrapper:6:24
-    at runScriptInContext (node:internal/process/execution:444:60)
-    at evalFunction (node:internal/process/execution:279:30)
-    at evalTypeScript (node:internal/process/execution:291:3)
-    at node:internal/main/eval_string:74:3 {
-  code: 'SQLITE_ERROR'
-}
-
-Node.js v22.23.4
-# exit 1
+# run 535f01332ebd 2026-12-01T20:42:03Z
+-rw-r--r-- 1 root root 57344 Nov 25 21:31 /var/www/apps/depimovil-app/data/depimovil.sqlite3
+[]
+# exit 0
