@@ -1,11 +1,6 @@
-# run 0596da36e78c 2026-12-01T21:00:03Z
-488:const bookingDates = (id, first) => {
-493:const seguimiento = (machine, days) => [3, 4, 5, 6].map(months => {
-511:  b.suggestions = !['blocked', 'cancelled'].includes(b.status) && isDefinitiva(machine) ? seguimiento(machine, bookingDates(id, b.date)) : null;
+# run 03534df734cb 2026-12-01T21:04:03Z
 active
 web -> 200
-3m: 2027-03-05,2027-03-06
-4m: 2027-04-05,2027-04-06
-5m: 2027-05-05,2027-05-06
-6m: 2027-06-05,2027-06-06
+Dec 01 21:04:03 ubuntu-4gb-hel1-3 systemd[1]: Started depimovil-app.service - DepiMóvil App.
+Dec 01 21:04:04 ubuntu-4gb-hel1-3 node[340077]: DepiMóvil app → http://localhost:3005
 # exit 0
