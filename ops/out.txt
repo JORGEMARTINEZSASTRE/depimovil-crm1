@@ -1,14 +1,6 @@
-# run ea8011d44741 2026-10-09T00:47:03Z
-16
-depimovil-api online
-PUT /api/permisos/usuarios/1 -> 401
-DELETE /api/permisos/usuarios/1 -> 401
-POST /api/permisos/usuarios/1/reactivar -> 401
-GET /api/permisos/usuarios -> 401
-crm -> 200
-0|depimovi |   status: 400,
-0|depimovi |   body: '{"query":"{__schema{types{name fields{name type{name kind}}}}}"}{"query":"query IntrospectionQuery{__schema{queryType{name}mutationType{name}subscriptionType{name}types{...FullType}directives{name description locations args{...InputValue}}}}fragment FullType on __Type{kind name description fields(includeDeprecated:true){name description args{...InputValue}type{...TypeRef}isDeprecated deprecationReason}inputFields{...InputValue}interfaces{...TypeRef}enumValues{...EnumValue}possibleTypes{...TypeRef}}fragment InputValue on __InputValue{name description type{...TypeRef}defaultValue}fragment TypeRef on __Type{kind name ofType{kind name ofType{kind name ofType{kind name ofType{kind name ofType{kind name ofType{kind name ofType{kind name ofType{kind name}}}}}}}}fragment EnumValue on __EnumValue{name description isDeprecated deprecationReason…',
-0|depimovi |   type: 'entity.parse.failed'
-0|depimovi | }
-
+# run bda846513c3b 2026-12-01T20:33:03Z
+depimovil-api /opt/depimovil-api online
+presupuestos-upload /var/www/presupuestos online
+agendamovil /var/www/depimovil.live/agendamovil online
+omniroute /root online
 # exit 0
