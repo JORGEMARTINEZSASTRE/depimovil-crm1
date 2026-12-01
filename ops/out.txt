@@ -1,39 +1,103 @@
-# run 21ca0267c8db 2026-12-01T20:34:02Z
-/etc/nginx/sites-available/depimovil-app
-== /etc/nginx/sites-available/depimovil-app
-2:    server_name miequipo.depimovil.live;
-4:    location / {
-5:        proxy_pass http://127.0.0.1:3005;
-26:    server_name miequipo.depimovil.live;
-total 44
-drwxr-xr-x   6 www-data www-data 4096 Nov  8 01:37 .
-drwxr-xr-x  18 www-data www-data 4096 Nov 20 13:54 ..
-drwxr-xr-x   8 www-data www-data 4096 Nov  8 01:37 backend
-drwxr-xr-x   2 www-data www-data 4096 Aug  1 18:35 docs
--rw-r--r--   1 root     root      560 Oct 20 17:44 .env
-drwxr-xr-x   8 www-data www-data 4096 Nov  8 01:51 .git
--rw-r--r--   1 root     root      229 Nov  8 01:37 .gitignore
-drwxr-xr-x 134 root     root     4096 Aug  1 22:17 node_modules
--rw-r--r--   1 root     root      804 Nov  8 01:37 package.json
--rw-r--r--   1 www-data www-data   44 Aug  1 18:35 README.md
--rw-r--r--   1 www-data www-data  550 Aug  1 18:35 TODO.md
-ceeab87 fix: eliminar prefijo /agendamovil/ de las redirecciones
-ca44ba8 fix: redirigir /admin, /login, /registro a sus .html
-0e0074e feat: URLs amigables para compartir en Instagram
-8eff4d0 WhatsApp: no reiniciar instancias en 'connecting', max 1 reinicio/10min, motivo de desconexion en alertas y panel admin
-51ae376 Admin: ver estado y revincular el WhatsApp de una operadora
-origin	git@github.com:JORGEMARTINEZSASTRE/AgendaMovil.git (fetch)
-origin	git@github.com:JORGEMARTINEZSASTRE/AgendaMovil.git (push)
-./backend/public/confirmar.html
-./backend/public/index.html
-./backend/public/api.js
-./backend/public/admin.js
-./backend/public/app.js
-./backend/public/agenda-publica.html
-./backend/recordatorios.js
-./backend/src/models/queries.js
-./backend/src/services/waPlantillas.js
-./backend/src/routes/publica.routes.js
-./backend/src/routes/clientes.routes.js
-./backend/src/routes/turnos.routes.js
+# run 23a70a112f1a 2026-12-01T20:35:03Z
+LISTEN 0      511                *:3005             *:*    users:(("node",pid=4097095,fd=25))                                                         
+cwd=/var/www/apps/depimovil-app
+/usr/bin/node server.js 
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+/var/www/apps/depimovil-app/public/index.html
+/var/www/apps/depimovil-app/server.js
+/var/www/apps/depimovil-app/backups/index-20261125-2131-antes-de-cero.html
+/var/www/apps/depimovil-app/backups/server-pre-propuestas-extension.js
+/var/www/apps/depimovil-app/backups/index-roto-postventa-20261128.html
+/var/www/apps/depimovil-app/backups/v4-20261115-234636/server.js
+/var/www/apps/depimovil-app/backups/index-20261124-0607-pre-sin-media-jornada.html
+/var/www/apps/depimovil-app/backups/postventa-antes-fix-20261128.js
+/var/www/apps/depimovil-app/backups/index-20261125-2112-pre-sin-sena.html
+/var/www/apps/depimovil-app/backups/index-20261124-0604-pre-reserva-unica.html
+/var/www/apps/depimovil-app/backups/index-pre-precio-sugerido.html
+/var/www/apps/depimovil-app/backups/server-20261124-0615-pre-avisos.js
+/var/www/apps/depimovil-app/backups/index-pre-postventa.html
+/var/www/apps/depimovil-app/backups/index-20261124-0619-pre-wa-enlaces.html
+/var/www/apps/depimovil-app/backups/index-pre-sugerencias-definitiva.html
+/var/www/apps/depimovil-app/backups/server-20261125-2131-antes-de-cero.js
+/var/www/apps/depimovil-app/backups/server-20261124-0639-antes-de-vaciar.js
+/var/www/apps/depimovil-app/backups/server-pre-postventa.js
+/var/www/apps/depimovil-app/backups/index-20261124-1626-pre-mensajes-color.html
+/var/www/apps/depimovil-app/backups/index-pre-mensaje-operadora.html
+/var/www/apps/depimovil-app/backups/index-20261124-1623-pre-iphone-comprobante.html
+/var/www/apps/depimovil-app/backups/index-pre-propuestas-extension.html
+/var/www/apps/depimovil-app/backups/server-pre-recordatorios.js
+/var/www/apps/depimovil-app/backups/index-20261125-2045-pre-modo-prueba.html
+/var/www/apps/depimovil-app/backups/v1-20261115-232806/index.html
+/var/www/apps/depimovil-app/backups/v1-20261115-232806/server.js
+/var/www/apps/depimovil-app/backups/v6-20261116-004134/index.html
+/var/www/apps/depimovil-app/backups/server-20261124-0604-pre-reserva-unica.js
+/var/www/apps/depimovil-app/backups/server-20261125-2112-pre-sin-sena.js
+/var/www/apps/depimovil-app/backups/server-20261124-0607-pre-sin-media-jornada.js
+/var/www/apps/depimovil-app/backups/index-pre-confirmar-grupo.html
+/var/www/apps/depimovil-app/backups/v5-20261115-235449/index.html
+/var/www/apps/depimovil-app/backups/v5-20261115-235449/server.js
+/var/www/apps/depimovil-app/backups/index-pre-recordatorios.html
+/var/www/apps/depimovil-app/backups/server-pre-sugerencias-definitiva.js
+/var/www/apps/depimovil-app/backups/index-20261124-0615-pre-avisos.html
+/var/www/apps/depimovil-app/backups/v3-20261115-234457/index.html
+/var/www/apps/depimovil-app/backups/v3-20261115-234457/server.js
+/var/www/apps/depimovil-app/backups/server-pre-confirmar-grupo.js
+/var/www/apps/depimovil-app/backups/index-20261124-0616-pre-precio-jornada.html
+/var/www/apps/depimovil-app/backups/server-20261125-2045-pre-modo-prueba.js
+/var/www/apps/depimovil-app/backups/v2-20261115-233652/index.html
+/var/www/apps/depimovil-app/backups/v2-20261115-233652/server.js
+/var/www/apps/depimovil-app/public/index.html:1184:  // Operadora sin inicio suave que reserva 3 o más meses: se precarga el precio de su última reserva, para que Julieta lo confirme.
+/var/www/apps/depimovil-app/public/index.html:1194:      <div class="form-hint" style="margin:.25rem 0 .5rem">Depilación definitiva: lo habitual es volver entre 3 y 6 meses. Tocá una fecha para reservarla; queda pendiente y sin precio.</div>
+/var/www/apps/depimovil-app/public/index.html:1195:      ${b.suggestions.map(s => `<div class="booking-detail"><span>${fmtLong(parseDate(s.date))} · a los ${s.months} meses</span>${s.free ? `<button class="btn btn-sm btn-outline" onclick="bookSuggestion(${b.machine_id},${b.user_id},'${s.date}')">Reservar</button>` : '<span class="form-hint">ocupado</span>'}</div>`).join('')}
+/var/www/apps/depimovil-app/server.js:451:    // Primera reserva de una operadora: el plan de los próximos meses va dentro de esta misma reserva.
+/var/www/apps/depimovil-app/server.js:475:const addMonths = (ymd, n) => {
+/var/www/apps/depimovil-app/server.js:482:// Depilación definitiva: lo habitual es volver entre 3 y 6 meses después de la primera sesión.
+/var/www/apps/depimovil-app/server.js:483:// Primera reserva: completa los 6 meses (la fecha elegida más 5 meses) con las fechas que estén libres.
+/var/www/apps/depimovil-app/server.js:485:  const extra = [1, 2, 3, 4, 5].map(k => addMonths(dates[0], k)).filter(d => busyDays(machineId, [d]).length === 0);
+/var/www/apps/depimovil-app/server.js:489:  const date = addMonths(startDate, months);
+/var/www/apps/depimovil-app/backups/server-pre-propuestas-extension.js:451:    // Primera reserva de una operadora: el plan de los próximos meses va dentro de esta misma reserva.
+/var/www/apps/depimovil-app/backups/server-pre-propuestas-extension.js:475:const addMonths = (ymd, n) => {
+/var/www/apps/depimovil-app/backups/server-pre-propuestas-extension.js:482:// Depilación definitiva: lo habitual es volver entre 3 y 6 meses después de la primera sesión.
+/var/www/apps/depimovil-app/backups/server-pre-propuestas-extension.js:483:// Primera reserva: completa los 6 meses (la fecha elegida más 5 meses) con las fechas que estén libres.
+/var/www/apps/depimovil-app/backups/server-pre-propuestas-extension.js:485:  const extra = [1, 2, 3, 4, 5].map(k => addMonths(dates[0], k)).filter(d => busyDays(machineId, [d]).length === 0);
+/var/www/apps/depimovil-app/backups/server-pre-propuestas-extension.js:489:  const date = addMonths(startDate, months);
+/var/www/apps/depimovil-app/backups/index-roto-postventa-20261128.html:1525:        const warranty = addMonthsPv(b.purchase_date, b.warranty_months);
+/var/www/apps/depimovil-app/backups/index-roto-postventa-20261128.html:1579:        <div class="pv-buyer-meta">Cada ${s.interval_months} meses ${s.recurring?'(recurrente)':'(una vez)'}</div>
+/var/www/apps/depimovil-app/backups/index-roto-postventa-20261128.html:1586:function addMonthsPv(dateStr, months) { const d = new Date(dateStr+'T12:00:00'); d.setMonth(d.getMonth()+months); return d.toLocaleDateString('en-CA'); }
+/var/www/apps/depimovil-app/backups/index-roto-postventa-20261128.html:1669:    <div class="form-group"><label>Cada cuántos meses</label><input class="form-input" id="pvs-months" type="number" value="${s.interval_months}" min="1" max="120"></div>
+/var/www/apps/depimovil-app/backups/index-roto-postventa-20261128.html:1673:    <p style="font-size:.75rem;color:var(--muted)">Variables: {nombre}, {equipo}, {fecha_compra}, {fecha_vencimiento}, {meses}, {telefono_contacto}</p>
+/var/www/apps/depimovil-app/backups/postventa-antes-fix-20261128.js:45:      'Hola {nombre} 👋\n\nYa pasaron {meses} meses desde que adquiriste tu {equipo}. Es momento de hacer el cambio de agua para mantener el equipo en óptimas condiciones.\n\nContactanos para coordinar el cambio:\n📱 {telefono_contacto}\n\n¡Saludos!\nDepiMóvil');
+/var/www/apps/depimovil-app/backups/postventa-antes-fix-20261128.js:48:      'Hola {nombre} 👋\n\nTu {equipo} cumple {meses} meses. Te recomendamos hacer un service preventivo para asegurar el mejor rendimiento.\n\nCoordinemos una fecha:\n📱 {telefono_contacto}\n\n¡Saludos!\nDepiMóvil');
+/var/www/apps/depimovil-app/backups/postventa-antes-fix-20261128.js:69:  const addMonths = (dateStr, months) => {
+/var/www/apps/depimovil-app/backups/postventa-antes-fix-20261128.js:71:    d.setMonth(d.getMonth() + months);
+/var/www/apps/depimovil-app/backups/postventa-antes-fix-20261128.js:76:    const warrantyEnd = addMonths(buyer.purchase_date, buyer.warranty_months);
+/var/www/apps/depimovil-app/backups/postventa-antes-fix-20261128.js:83:      .replace(/\{meses\}/g, String(months))
+/var/www/apps/depimovil-app/backups/postventa-antes-fix-20261128.js:101:            const reminderDate = addMonths(buyer.purchase_date, months);
+/var/www/apps/depimovil-app/backups/postventa-antes-fix-20261128.js:109:          const reminderDate = addMonths(buyer.purchase_date, sched.interval_months);
+/var/www/apps/depimovil-app/backups/postventa-antes-fix-20261128.js:181:    if (warranty_months < 1 || warranty_months > 120) return res.status(400).json({ error: 'Garantía entre 1 y 120 meses' });
+/var/www/apps/depimovil-app/backups/postventa-antes-fix-20261128.js:244:            const reminderDate = addMonths(buyer.purchase_date, months);
+/var/www/apps/depimovil-app/backups/postventa-antes-fix-20261128.js:253:          const reminderDate = addMonths(buyer.purchase_date, sched.interval_months);
+/var/www/apps/depimovil-app/backups/index-pre-precio-sugerido.html:1161:      <div class="form-hint" style="margin:.25rem 0 .5rem">Depilación definitiva: lo habitual es volver entre 3 y 6 meses. Tocá una fecha para reservarla; queda pendiente y sin precio.</div>
+/var/www/apps/depimovil-app/backups/index-pre-precio-sugerido.html:1162:      ${b.suggestions.map(s => `<div class="booking-detail"><span>${fmtLong(parseDate(s.date))} · a los ${s.months} meses</span>${s.free ? `<button class="btn btn-sm btn-outline" onclick="bookSuggestion(${b.machine_id},${b.user_id},'${s.date}')">Reservar</button>` : '<span class="form-hint">ocupado</span>'}</div>`).join('')}
+/var/www/apps/depimovil-app/backups/index-pre-mensaje-operadora.html:1161:      <div class="form-hint" style="margin:.25rem 0 .5rem">Depilación definitiva: lo habitual es volver entre 3 y 6 meses. Tocá una fecha para reservarla; queda pendiente y sin precio.</div>
+/var/www/apps/depimovil-app/backups/index-pre-mensaje-operadora.html:1162:      ${b.suggestions.map(s => `<div class="booking-detail"><span>${fmtLong(parseDate(s.date))} · a los ${s.months} meses</span>${s.free ? `<button class="btn btn-sm btn-outline" onclick="bookSuggestion(${b.machine_id},${b.user_id},'${s.date}')">Reservar</button>` : '<span class="form-hint">ocupado</span>'}</div>`).join('')}
+/var/www/apps/depimovil-app/backups/index-pre-propuestas-extension.html:1167:  // Operadora sin inicio suave que reserva 3 o más meses: se precarga el precio de su última reserva, para que Julieta lo confirme.
+/var/www/apps/depimovil-app/backups/index-pre-propuestas-extension.html:1177:      <div class="form-hint" style="margin:.25rem 0 .5rem">Depilación definitiva: lo habitual es volver entre 3 y 6 meses. Tocá una fecha para reservarla; queda pendiente y sin precio.</div>
+/var/www/apps/depimovil-app/backups/index-pre-propuestas-extension.html:1178:      ${b.suggestions.map(s => `<div class="booking-detail"><span>${fmtLong(parseDate(s.date))} · a los ${s.months} meses</span>${s.free ? `<button class="btn btn-sm btn-outline" onclick="bookSuggestion(${b.machine_id},${b.user_id},'${s.date}')">Reservar</button>` : '<span class="form-hint">ocupado</span>'}</div>`).join('')}
+/var/www/apps/depimovil-app/backups/server-pre-recordatorios.js:473:const addMonths = (ymd, n) => {
+/var/www/apps/depimovil-app/backups/server-pre-recordatorios.js:480:// Depilación definitiva: lo habitual es volver entre 3 y 6 meses después de la primera sesión.
+/var/www/apps/depimovil-app/backups/server-pre-recordatorios.js:482:  const date = addMonths(startDate, months);
+/var/www/apps/depimovil-app/backups/index-pre-confirmar-grupo.html:1153:  // Operadora sin inicio suave que reserva 3 o más meses: se precarga el precio de su última reserva, para que Julieta lo confirme.
+/var/www/apps/depimovil-app/backups/index-pre-confirmar-grupo.html:1163:      <div class="form-hint" style="margin:.25rem 0 .5rem">Depilación definitiva: lo habitual es volver entre 3 y 6 meses. Tocá una fecha para reservarla; queda pendiente y sin precio.</div>
+/var/www/apps/depimovil-app/backups/index-pre-confirmar-grupo.html:1164:      ${b.suggestions.map(s => `<div class="booking-detail"><span>${fmtLong(parseDate(s.date))} · a los ${s.months} meses</span>${s.free ? `<button class="btn btn-sm btn-outline" onclick="bookSuggestion(${b.machine_id},${b.user_id},'${s.date}')">Reservar</button>` : '<span class="form-hint">ocupado</span>'}</div>`).join('')}
+/var/www/apps/depimovil-app/backups/index-pre-recordatorios.html:1161:      <div class="form-hint" style="margin:.25rem 0 .5rem">Depilación definitiva: lo habitual es volver entre 3 y 6 meses. Tocá una fecha para reservarla; queda pendiente y sin precio.</div>
+/var/www/apps/depimovil-app/backups/index-pre-recordatorios.html:1162:      ${b.suggestions.map(s => `<div class="booking-detail"><span>${fmtLong(parseDate(s.date))} · a los ${s.months} meses</span>${s.free ? `<button class="btn btn-sm btn-outline" onclick="bookSuggestion(${b.machine_id},${b.user_id},'${s.date}')">Reservar</button>` : '<span class="form-hint">ocupado</span>'}</div>`).join('')}
+/var/www/apps/depimovil-app/backups/server-pre-confirmar-grupo.js:450:    // Primera reserva de una operadora: el plan de los próximos meses va dentro de esta misma reserva.
+/var/www/apps/depimovil-app/backups/server-pre-confirmar-grupo.js:474:const addMonths = (ymd, n) => {
+/var/www/apps/depimovil-app/backups/server-pre-confirmar-grupo.js:481:// Depilación definitiva: lo habitual es volver entre 3 y 6 meses después de la primera sesión.
+/var/www/apps/depimovil-app/backups/server-pre-confirmar-grupo.js:482:// Primera reserva: completa los 6 meses (la fecha elegida más 5 meses) con las fechas que estén libres.
+/var/www/apps/depimovil-app/backups/server-pre-confirmar-grupo.js:484:  const extra = [1, 2, 3, 4, 5].map(k => addMonths(dates[0], k)).filter(d => busyDays(machineId, [d]).length === 0);
+/var/www/apps/depimovil-app/backups/server-pre-confirmar-grupo.js:488:  const date = addMonths(startDate, months);
 # exit 0
