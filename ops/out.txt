@@ -1,23 +1,27 @@
-# run 0556196915fd 2026-12-01T20:37:03Z
+# run 258c0968c740 2026-12-01T20:38:03Z
 452:    const planned = dates;
-=== front: textos sobre plan de meses
-1194:      <div class="form-hint" style="margin:.25rem 0 .5rem">Depilación definitiva: lo habitual es volver entre 3 y 6 meses. Tocá una fecha para reservarla; queda pendiente y sin precio.</div>
-depimovil-api 587658 online
-presupuestos-upload 195370 online
-agendamovil 2145192 online
-omniroute 2145193 online
-pid3005=4097095
-  consentimiento.service                                loaded active running Mi Consentimiento DepiMovil
-  depimovil-agente.service                              loaded active running DepiMóvil Agente de Ventas IA
-  depimovil-app.service                                 loaded active running DepiMóvil App
-  depimovil-wabot.service                               loaded active running DepiMóvil WhatsApp Bot IA
-  mi-ficha.service                                      loaded active running Mi Ficha DepiMovil
-  mi-jornada.service                                    loaded active running Mi Jornada DepiMovil
-  mi-stock.service                                      loaded active running Mi Stock DepiMovil
-  monedero.service                                      loaded active running Mi Monedero DepiMovil
-  numeros.service                                       loaded active running Mis Numeros DepiMovil
-  postventa-app.service                                 loaded active running Postventa DepiMovil
-  precompra.service                                     loaded active running Precompra Barco DepiMovil
-  premios-ruleta.service                                loaded active running Premios Ruleta DepiMovil
-  vidriera.service                                      loaded active running Mi Vidriera DepiMovil
-# exit 0
+active
+web -> 200
+Dec 01 20:38:03 ubuntu-4gb-hel1-3 systemd[1]: depimovil-app.service: Deactivated successfully.
+Dec 01 20:38:03 ubuntu-4gb-hel1-3 systemd[1]: Stopped depimovil-app.service - DepiMóvil App.
+Dec 01 20:38:03 ubuntu-4gb-hel1-3 systemd[1]: depimovil-app.service: Consumed 2.658s CPU time, 32.3M memory peak, 0B memory swap peak.
+Dec 01 20:38:03 ubuntu-4gb-hel1-3 systemd[1]: Started depimovil-app.service - DepiMóvil App.
+Dec 01 20:38:03 ubuntu-4gb-hel1-3 node[200712]: DepiMóvil app → http://localhost:3005
+db=
+/var/www/apps/depimovil-app/node_modules/better-sqlite3/lib/database.js:39
+	if (readonly && anonymous && !buffer) throw new TypeError('In-memory/temporary databases cannot be readonly');
+	                                      ^
+
+TypeError: In-memory/temporary databases cannot be readonly
+    at new Database (/var/www/apps/depimovil-app/node_modules/better-sqlite3/lib/database.js:39:46)
+    at [eval]:2:44
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:444:60)
+    at evalFunction (node:internal/process/execution:279:30)
+    at evalTypeScript (node:internal/process/execution:291:3)
+    at node:internal/main/eval_string:74:3
+
+Node.js v22.23.4
+# exit 1
