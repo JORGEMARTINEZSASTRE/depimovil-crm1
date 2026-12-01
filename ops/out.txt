@@ -1,6 +1,39 @@
-# run bda846513c3b 2026-12-01T20:33:03Z
-depimovil-api /opt/depimovil-api online
-presupuestos-upload /var/www/presupuestos online
-agendamovil /var/www/depimovil.live/agendamovil online
-omniroute /root online
+# run 21ca0267c8db 2026-12-01T20:34:02Z
+/etc/nginx/sites-available/depimovil-app
+== /etc/nginx/sites-available/depimovil-app
+2:    server_name miequipo.depimovil.live;
+4:    location / {
+5:        proxy_pass http://127.0.0.1:3005;
+26:    server_name miequipo.depimovil.live;
+total 44
+drwxr-xr-x   6 www-data www-data 4096 Nov  8 01:37 .
+drwxr-xr-x  18 www-data www-data 4096 Nov 20 13:54 ..
+drwxr-xr-x   8 www-data www-data 4096 Nov  8 01:37 backend
+drwxr-xr-x   2 www-data www-data 4096 Aug  1 18:35 docs
+-rw-r--r--   1 root     root      560 Oct 20 17:44 .env
+drwxr-xr-x   8 www-data www-data 4096 Nov  8 01:51 .git
+-rw-r--r--   1 root     root      229 Nov  8 01:37 .gitignore
+drwxr-xr-x 134 root     root     4096 Aug  1 22:17 node_modules
+-rw-r--r--   1 root     root      804 Nov  8 01:37 package.json
+-rw-r--r--   1 www-data www-data   44 Aug  1 18:35 README.md
+-rw-r--r--   1 www-data www-data  550 Aug  1 18:35 TODO.md
+ceeab87 fix: eliminar prefijo /agendamovil/ de las redirecciones
+ca44ba8 fix: redirigir /admin, /login, /registro a sus .html
+0e0074e feat: URLs amigables para compartir en Instagram
+8eff4d0 WhatsApp: no reiniciar instancias en 'connecting', max 1 reinicio/10min, motivo de desconexion en alertas y panel admin
+51ae376 Admin: ver estado y revincular el WhatsApp de una operadora
+origin	git@github.com:JORGEMARTINEZSASTRE/AgendaMovil.git (fetch)
+origin	git@github.com:JORGEMARTINEZSASTRE/AgendaMovil.git (push)
+./backend/public/confirmar.html
+./backend/public/index.html
+./backend/public/api.js
+./backend/public/admin.js
+./backend/public/app.js
+./backend/public/agenda-publica.html
+./backend/recordatorios.js
+./backend/src/models/queries.js
+./backend/src/services/waPlantillas.js
+./backend/src/routes/publica.routes.js
+./backend/src/routes/clientes.routes.js
+./backend/src/routes/turnos.routes.js
 # exit 0
