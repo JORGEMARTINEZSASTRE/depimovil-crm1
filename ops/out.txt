@@ -1,12 +1,5 @@
-# run 258c0968c740 2026-12-01T20:38:03Z
-452:    const planned = dates;
-active
-web -> 200
-Dec 01 20:38:03 ubuntu-4gb-hel1-3 systemd[1]: depimovil-app.service: Deactivated successfully.
-Dec 01 20:38:03 ubuntu-4gb-hel1-3 systemd[1]: Stopped depimovil-app.service - DepiMóvil App.
-Dec 01 20:38:03 ubuntu-4gb-hel1-3 systemd[1]: depimovil-app.service: Consumed 2.658s CPU time, 32.3M memory peak, 0B memory swap peak.
-Dec 01 20:38:03 ubuntu-4gb-hel1-3 systemd[1]: Started depimovil-app.service - DepiMóvil App.
-Dec 01 20:38:03 ubuntu-4gb-hel1-3 node[200712]: DepiMóvil app → http://localhost:3005
+# run 305fe4793084 2026-12-01T20:39:03Z
+26:const db = new Database(path.join(dataDir, 'depimovil.sqlite3'));
 db=
 /var/www/apps/depimovil-app/node_modules/better-sqlite3/lib/database.js:39
 	if (readonly && anonymous && !buffer) throw new TypeError('In-memory/temporary databases cannot be readonly');
