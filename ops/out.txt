@@ -1,9 +1,11 @@
-# run 4f23069fc135 2026-12-01T20:59:03Z
+# run 0596da36e78c 2026-12-01T21:00:03Z
+488:const bookingDates = (id, first) => {
+493:const seguimiento = (machine, days) => [3, 4, 5, 6].map(months => {
+511:  b.suggestions = !['blocked', 'cancelled'].includes(b.status) && isDefinitiva(machine) ? seguimiento(machine, bookingDates(id, b.date)) : null;
 active
 web -> 200
-Dec 01 20:59:03 ubuntu-4gb-hel1-3 systemd[1]: Stopped depimovil-app.service - DepiMóvil App.
-Dec 01 20:59:03 ubuntu-4gb-hel1-3 systemd[1]: Started depimovil-app.service - DepiMóvil App.
-Dec 01 20:59:03 ubuntu-4gb-hel1-3 node[313192]: DepiMóvil app → http://localhost:3005
-{"id":17,"date":"2026-12-05","jornadas":2,"name":"Diodo Grande"}
-2026-12-05,2026-12-06
+3m: 2027-03-05,2027-03-06
+4m: 2027-04-05,2027-04-06
+5m: 2027-05-05,2027-05-06
+6m: 2027-06-05,2027-06-06
 # exit 0
