@@ -1,42 +1,52 @@
-# run cbee24c5ea76 2026-12-01T21:13:03Z
-=== rutas de estado/confirmar
-886:app.post('/api/admin/bookings/confirm-group', admin, (req, res) => {
-=== usos de sendWa
-957:      await sendWa(d.phone, extensionText(d.user_name));
-981:const WA = { url: process.env.EVOLUTION_URL, key: process.env.EVOLUTION_KEY, inst: process.env.EVOLUTION_INST };
-990:const sendWa = async (phone, text) => {
-991:  const r = await fetch(`${WA.url}/message/sendText/${WA.inst}`, {
-1014:        await sendWa(r.phone, text);
-=== env (solo nombres y si tienen valor)
-Environment=<set>
-NODE_ENV=<set>
-SESSION_SECRET=<set>
-=== front: confirmar
-176:.ag-c.confirmed{background:var(--accent-light);color:var(--secondary);box-shadow:inset 0 0 0 1.5px var(--accent)}
-332:  pending: ['Seña pendiente', 'badge-pending'], confirmed: ['Confirmada', 'badge-available'], delivered: ['Equipo entregado', 'badge-booked'],
-415:function waClick(type) {
-421:  if (confirmNow) body.status = 'confirmed';
-430:  api(`/api/admin/bookings/${id}`, { method: 'PATCH', body: { status: 'confirmed' } })
-527:  return 'https://wa.me/' + p + '?text=' + encodeURIComponent(text);
-1015:      <div class="cal-legend">${dot('free', 'Libre')}${dot('pending', STATUS.pending[0])}${dot('confirmed', 'Confirmada')}${dot('delivered', 'Entregado')}${dot('done', 'Devuelto')}${dot('blocked', 'Bloqueado')}</div>
-1148:    <button class="btn btn-outline" style="margin-top:1rem" onclick="sure(this,()=>setStatus(${b.id},'cancelled',true))">Desbloquear</button>`);
-1155:  const waA = (type, label, extra = '') => `<a class="btn-ghost wa" data-wa="${type}" href="#" target="_blank" rel="noopener" onclick="waClick('${type}')" style="text-decoration:none;border-radius:8px${extra}">${label}</a>`;
-1163:  const step = { pending: senaOn() ? null : ['confirmed', 'Confirmar reserva'], confirmed: ['delivered', 'Marcar equipo entregado'], delivered: ['done', 'Marcar equipo devuelto'], cancelled: ['pending', 'Reactivar reserva'] }[b.status];
-1216:    ${step ? `<button class="btn btn-primary" style="margin-top:1rem" onclick="setStatus(${b.id},'${step[0]}')">${step[1]}</button>` : ''}
-1233:    ${['cancelled', 'done'].includes(b.status) ? '' : `<button class="btn btn-danger" style="margin-top:1.5rem" onclick="sure(this,()=>setStatus(${b.id},'cancelled'))">Cancelar reserva${multi ? ' completa' : ''}</button>`}`);
-1246:const setStatus = (id, status, close) => bookingAction(() => api(`/api/admin/bookings/${id}`, { method: 'PATCH', body: { status } }), null, close);
-=== reservas recientes
-[{"id":18,"name":"JORGE MARTINEZ","phone":"+59892289696","role":"operadora","date":"2026-12-12","status":"confirmed","by_operator":1,"created_at":"2026-12-01 21:09:59"}]
-users,sqlite_sequence,machines,bookings,settings,packages,payments,booking_days,reminders_sent,extension_proposals
-=== logs
-Dec 01 20:38:03 ubuntu-4gb-hel1-3 systemd[1]: Stopping depimovil-app.service - DepiMóvil App...
-Dec 01 20:38:03 ubuntu-4gb-hel1-3 node[200712]: DepiMóvil app → http://localhost:3005
-Dec 01 20:59:03 ubuntu-4gb-hel1-3 systemd[1]: Stopping depimovil-app.service - DepiMóvil App...
-Dec 01 20:59:03 ubuntu-4gb-hel1-3 node[313192]: DepiMóvil app → http://localhost:3005
-Dec 01 21:00:03 ubuntu-4gb-hel1-3 systemd[1]: Stopping depimovil-app.service - DepiMóvil App...
-Dec 01 21:00:03 ubuntu-4gb-hel1-3 node[318612]: DepiMóvil app → http://localhost:3005
-Dec 01 21:04:03 ubuntu-4gb-hel1-3 systemd[1]: Stopping depimovil-app.service - DepiMóvil App...
-Dec 01 21:04:04 ubuntu-4gb-hel1-3 node[340077]: DepiMóvil app → http://localhost:3005
-=== evolution
-wa.depimovil.live -> 200
+# run 6af408edd258 2026-12-03T17:24:03Z
+/etc/nginx/sites-enabled/depimovil.live:64:    location = /presupuestos { return 301 /presupuestos/; }
+/etc/nginx/sites-enabled/depimovil.live:65:    location ^~ /presupuestos/ {
+/etc/nginx/sites-enabled/depimovil.live:66:        alias /var/www/presupuestos/;
+/var/www/depimovil.live/presupuestos:
+total 44
+drwxr-xr-x  2 root     root      4096 2026-10-16_15:51 .
+drwxr-xr-x 18 www-data www-data  4096 2026-11-20_13:54 ..
+-rw-r--r--  1 root     root     35806 2026-10-16_15:51 index.html
+
+/var/www/presupuestos:
+total 6800
+drwxr-xr-x  2 root root    4096 2026-11-25_17:46 .
+drwxr-xr-x 12 root root    4096 2026-09-29_04:15 ..
+-rw-r--r--  1 root root   95602 2026-10-16_17:01 equipo_4en1_escritorio.webp
+-rw-r--r--  1 root root  144862 2026-10-16_17:02 equipo_4en1_grande.webp
+-rw-r--r--  1 root root   69215 2026-07-12_15:44 equipo_co2_goldrf.jpg
+-rw-r--r--  1 root root   92070 2026-07-12_15:44 equipo_diodo_ndyag.jpg
+-rw-r--r--  1 root root   33288 2026-10-16_16:12 equipo_diodo_pie.jpg
+-rw-r--r--  1 root root   77406 2026-10-16_16:37 equipo_diodo_pie.webp
+-rw-r--r--  1 root root  122584 2026-11-25_17:44 equipo_dual_escritorio_2en1.jpg
+-rw-r--r--  1 root root  231890 2026-11-25_17:44 equipo_dual_escritorio.jpg
+-rw-r--r--  1 root root  143586 2026-07-12_14:17 equipo.png
+-rw-r--r--  1 root root  155793 2026-10-18_15:13 file_00000000294c820e9f3f8554cc2a2f6a.jpg
+-rw-r--r--  1 root root 1858339 2026-10-18_15:13 file_00000000831c820ebbaa87516a4f851f.png
+-rw-r--r--  1 root root  198689 2026-07-18_14:03 html2canvas.min.js
+-rw-r--r--  1 root root  134697 2026-10-18_20:38 IMG-20250922-WA0044_mveafywt5fd3f1.jpg
+-rw-r--r--  1 root root   63102 2026-10-16_15:52 index_backup.html
+-rw-r--r--  1 root root   73133 2026-11-25_17:46 index.html
+-rw-r--r--  1 root root   66082 2026-10-18_15:35 index.html.bak.1792337711230
+-rw-r--r--  1 root root   68904 2026-11-25_17:18 index.html.bak-20261125-antes-dual-escritorio
+-rw-r--r--  1 root root   72729 2026-11-25_17:46 index.html.bak-20261125-antes-fotos-dual
+-rw-r--r--  1 root root  364463 2026-07-18_14:03 jspdf.umd.min.js
+-rw-r--r--  1 root root   55148 2026-07-12_14:17 logo_comunidad.png
+-rw-r--r--  1 root root   75203 2026-10-16_17:37 logo_depimovil_new.jpg
+-rw-r--r--  1 root root   44311 2026-07-12_14:17 logo_depimovil.png
+-rw-r--r--  1 root root   73049 2026-07-12_14:17 logo_msp.png
+-rw-r--r--  1 root root  369090 2026-10-18_15:13 manipulo_alma.jpg
+-rw-r--r--  1 root root  369090 2026-10-18_20:37 manipulo_alma_mveadmvd31868e.jpg
+-rw-r--r--  1 root root  369090 2026-10-18_20:40 manipulo_alma_mveaijbm8c575e.jpg
+-rw-r--r--  1 root root   96955 2026-07-17_19:11 og.jpg
+-rw-r--r--  1 root root    5768 2026-10-18_15:34 upload-server.js
+-rw-r--r--  1 root root   76900 2026-10-18_15:06 WhatsApp_Image_2026-10-12_at_5.18.01_PM.jpeg
+-rw-r--r--  1 root root   18345 2026-10-18_20:40 WhatsApp_Image_2026-10-18_at_5.20.35_PM_mveai8nf609ccc.jpeg
+presupuestos-upload /var/www/presupuestos /var/www/presupuestos/upload-server.js
+2026-07-18 198689 /var/www/presupuestos/html2canvas.min.js
+2026-07-18 364463 /var/www/presupuestos/jspdf.umd.min.js
+2026-10-16 63102 /var/www/presupuestos/index_backup.html
+2026-10-18 5768 /var/www/presupuestos/upload-server.js
+2026-11-25 73133 /var/www/presupuestos/index.html
+2026-10-16 35806 /var/www/depimovil.live/presupuestos/index.html
 # exit 0
