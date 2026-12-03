@@ -1,52 +1,1266 @@
-# run 6af408edd258 2026-12-03T17:24:03Z
-/etc/nginx/sites-enabled/depimovil.live:64:    location = /presupuestos { return 301 /presupuestos/; }
-/etc/nginx/sites-enabled/depimovil.live:65:    location ^~ /presupuestos/ {
-/etc/nginx/sites-enabled/depimovil.live:66:        alias /var/www/presupuestos/;
-/var/www/depimovil.live/presupuestos:
-total 44
-drwxr-xr-x  2 root     root      4096 2026-10-16_15:51 .
-drwxr-xr-x 18 www-data www-data  4096 2026-11-20_13:54 ..
--rw-r--r--  1 root     root     35806 2026-10-16_15:51 index.html
+# run e994c95b8baf 2026-12-03T17:25:03Z
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Presupuestos · DepiMóvil</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3a5e47">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+:root {
+  --verde:#3a5e47; --verde2:#4a7a5c; --verde-osc:#2d4535; --verde-claro:#f0f5f2;
+  --salmon:#c4876a; --salmon2:#d4a088; --salmon-claro:#fdf5f1;
+  --bg:#faf9f7; --card:#fff; --ink:#2c2340; --muted:#6f6685; --line:#e5e0db;
+  --wa:#25d366; --rojo:#ef4444; --azul:#3b82f6;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
 
-/var/www/presupuestos:
-total 6800
-drwxr-xr-x  2 root root    4096 2026-11-25_17:46 .
-drwxr-xr-x 12 root root    4096 2026-09-29_04:15 ..
--rw-r--r--  1 root root   95602 2026-10-16_17:01 equipo_4en1_escritorio.webp
--rw-r--r--  1 root root  144862 2026-10-16_17:02 equipo_4en1_grande.webp
--rw-r--r--  1 root root   69215 2026-07-12_15:44 equipo_co2_goldrf.jpg
--rw-r--r--  1 root root   92070 2026-07-12_15:44 equipo_diodo_ndyag.jpg
--rw-r--r--  1 root root   33288 2026-10-16_16:12 equipo_diodo_pie.jpg
--rw-r--r--  1 root root   77406 2026-10-16_16:37 equipo_diodo_pie.webp
--rw-r--r--  1 root root  122584 2026-11-25_17:44 equipo_dual_escritorio_2en1.jpg
--rw-r--r--  1 root root  231890 2026-11-25_17:44 equipo_dual_escritorio.jpg
--rw-r--r--  1 root root  143586 2026-07-12_14:17 equipo.png
--rw-r--r--  1 root root  155793 2026-10-18_15:13 file_00000000294c820e9f3f8554cc2a2f6a.jpg
--rw-r--r--  1 root root 1858339 2026-10-18_15:13 file_00000000831c820ebbaa87516a4f851f.png
--rw-r--r--  1 root root  198689 2026-07-18_14:03 html2canvas.min.js
--rw-r--r--  1 root root  134697 2026-10-18_20:38 IMG-20250922-WA0044_mveafywt5fd3f1.jpg
--rw-r--r--  1 root root   63102 2026-10-16_15:52 index_backup.html
--rw-r--r--  1 root root   73133 2026-11-25_17:46 index.html
--rw-r--r--  1 root root   66082 2026-10-18_15:35 index.html.bak.1792337711230
--rw-r--r--  1 root root   68904 2026-11-25_17:18 index.html.bak-20261125-antes-dual-escritorio
--rw-r--r--  1 root root   72729 2026-11-25_17:46 index.html.bak-20261125-antes-fotos-dual
--rw-r--r--  1 root root  364463 2026-07-18_14:03 jspdf.umd.min.js
--rw-r--r--  1 root root   55148 2026-07-12_14:17 logo_comunidad.png
--rw-r--r--  1 root root   75203 2026-10-16_17:37 logo_depimovil_new.jpg
--rw-r--r--  1 root root   44311 2026-07-12_14:17 logo_depimovil.png
--rw-r--r--  1 root root   73049 2026-07-12_14:17 logo_msp.png
--rw-r--r--  1 root root  369090 2026-10-18_15:13 manipulo_alma.jpg
--rw-r--r--  1 root root  369090 2026-10-18_20:37 manipulo_alma_mveadmvd31868e.jpg
--rw-r--r--  1 root root  369090 2026-10-18_20:40 manipulo_alma_mveaijbm8c575e.jpg
--rw-r--r--  1 root root   96955 2026-07-17_19:11 og.jpg
--rw-r--r--  1 root root    5768 2026-10-18_15:34 upload-server.js
--rw-r--r--  1 root root   76900 2026-10-18_15:06 WhatsApp_Image_2026-10-12_at_5.18.01_PM.jpeg
--rw-r--r--  1 root root   18345 2026-10-18_20:40 WhatsApp_Image_2026-10-18_at_5.20.35_PM_mveai8nf609ccc.jpeg
-presupuestos-upload /var/www/presupuestos /var/www/presupuestos/upload-server.js
-2026-07-18 198689 /var/www/presupuestos/html2canvas.min.js
-2026-07-18 364463 /var/www/presupuestos/jspdf.umd.min.js
-2026-10-16 63102 /var/www/presupuestos/index_backup.html
-2026-10-18 5768 /var/www/presupuestos/upload-server.js
-2026-11-25 73133 /var/www/presupuestos/index.html
-2026-10-16 35806 /var/www/depimovil.live/presupuestos/index.html
+.header{background:linear-gradient(150deg,var(--verde-osc),var(--verde) 55%,var(--verde2));color:#fff;padding:20px;text-align:center}
+.header h1{font-size:22px;font-weight:900}
+.header p{font-size:13px;opacity:.85}
+
+.wrap{max-width:800px;margin:0 auto;padding:16px}
+
+.tabs-nav{display:flex;gap:6px;margin-bottom:16px}
+.tab-btn{flex:1;padding:12px 8px;border:2px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-family:inherit;font-weight:700;font-size:13px;color:var(--ink);text-align:center;transition:all .15s}
+.tab-btn.on{border-color:var(--verde);background:var(--verde-claro);color:var(--verde)}
+
+.tab-content{display:none}.tab-content.on{display:block}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 4px 12px rgba(58,94,71,.06)}
+.card h3{font-size:16px;margin-bottom:10px}
+
+.campo{margin-bottom:12px}
+.campo label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.campo input,.campo select,.campo textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:14px;color:var(--ink);background:#fff}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 3px rgba(58,94,71,.1)}
+.campo small{font-size:11px;color:var(--muted);display:block;margin-top:3px}
+.campos-fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.btn{padding:12px 20px;border:none;border-radius:12px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:var(--verde);color:#fff}
+.btn-primary:hover{background:var(--verde-osc)}
+.btn-success{background:var(--wa);color:#fff}
+.btn-danger{background:var(--rojo);color:#fff;font-size:12px;padding:6px 10px}
+.btn-outline{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn-outline:hover{border-color:var(--verde);color:var(--verde)}
+.btn-sm{padding:8px 14px;font-size:12px}
+.btn-block{width:100%;justify-content:center}
+
+.check-item{display:flex;gap:10px;align-items:center;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;transition:all .15s}
+.check-item:hover{border-color:var(--verde)}
+.check-item.selected{border-color:var(--verde);background:var(--verde-claro)}
+.check-item img{width:55px;height:55px;object-fit:cover;border-radius:8px}
+.check-item .info{flex:1}
+.check-item .info b{font-size:14px}
+.check-item .info small{display:block;color:var(--muted);font-size:12px}
+.check-item .precio{font-weight:900;color:var(--verde);white-space:nowrap;font-size:16px}
+
+.maquina-card{display:flex;gap:14px;align-items:flex-start}
+.maquina-card img{width:100px;height:100px;object-fit:cover;border-radius:12px;border:1px solid var(--line);flex-shrink:0}
+.maquina-card .info{flex:1}
+.maquina-card .info h4{font-size:15px;margin-bottom:2px}
+.maquina-card .info .modelo{font-size:12px;color:var(--muted)}
+.maquina-card .info .precio{font-size:18px;font-weight:900;color:var(--verde);margin-top:4px}
+.maquina-card .info .specs{font-size:12px;color:var(--muted);margin-top:4px}
+.maquina-acciones{display:flex;gap:6px;margin-top:8px}
+
+.lista-vacia{text-align:center;padding:30px;color:var(--muted)}
+.lista-vacia .ico{font-size:40px;margin-bottom:8px}
+
+.presup-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.presup-item:last-child{border:none}
+.presup-item .nombre{font-weight:700}
+.presup-item .det{font-size:13px;color:var(--muted)}
+.presup-item .monto{font-weight:900;font-size:16px;color:var(--verde)}
+
+.total-row{display:flex;justify-content:space-between;padding:14px 0;border-top:2px solid var(--verde);margin-top:10px}
+.total-row .label{font-size:18px;font-weight:900}
+.total-row .monto{font-size:22px;font-weight:900;color:var(--verde)}
+
+.condiciones-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acciones-presup{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+
+.collapsible-header{cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:8px 0;color:var(--verde);font-weight:700;font-size:13px}
+.collapsible-body{display:none;padding-top:8px}
+.collapsible-body.open{display:block}
+
+.upload-zone{border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;cursor:pointer;transition:all .15s;background:var(--verde-claro)}
+.upload-zone:hover,.upload-zone.dragover{border-color:var(--verde);background:rgba(58,94,71,.08)}
+.fotos-preview{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.foto-thumb{position:relative;width:80px;height:80px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.foto-thumb img{width:100%;height:100%;object-fit:cover}
+.foto-thumb .remove{position:absolute;top:2px;right:2px;width:20px;height:20px;background:var(--rojo);color:#fff;border:none;border-radius:50%;font-size:12px;cursor:pointer;display:grid;place-items:center;line-height:1}
+.server-fotos{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:200px;overflow-y:auto;padding:4px 0}
+.server-foto{width:60px;height:60px;border-radius:8px;overflow:hidden;border:2px solid var(--line);cursor:pointer;transition:all .15s;flex-shrink:0}
+.server-foto:hover{border-color:var(--verde)}
+.server-foto.sel{border-color:var(--verde);box-shadow:0 0 0 2px rgba(58,94,71,.3)}
+.server-foto img{width:100%;height:100%;object-fit:cover}
+.upload-progress{margin-top:8px;font-size:12px;color:var(--verde);font-weight:700}
+
+@media(max-width:500px){.condiciones-grid,.campos-fila{grid-template-columns:1fr}}
+
+/* ═══════════════ PDF STYLES ═══════════════ */
+#pdf-container{position:fixed;left:0;top:0;z-index:-9999;pointer-events:none}
+.pdf-wrap{width:794px;font-family:'Segoe UI',Arial,sans-serif;color:#1a1a2e;line-height:1.5;font-size:12px}
+.pdf-page{height:1123px;overflow:hidden;box-sizing:border-box;background:#f5f1ec;position:relative}
+
+/* Common */
+.pdf-hdr{background:linear-gradient(135deg,#2d4535 0%,#3a5e47 100%);color:#fff;padding:20px 40px;display:flex;justify-content:space-between;align-items:center}
+.pdf-hdr img{height:55px;border-radius:8px}
+.pdf-hdr-right{text-align:right;font-size:12px;opacity:.9}
+.pdf-vip-badge{display:inline-block;background:#c4876a;color:#fff;padding:5px 16px;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:1.5px}
+.pdf-footer{position:absolute;bottom:0;left:0;right:0;background:#2d4535;color:rgba(255,255,255,.8);padding:8px 40px;display:flex;justify-content:space-between;font-size:10px}
+
+/* Page 1: Cover */
+.p1-content{padding:30px 40px 0}
+.p1-badge{display:inline-block;background:#c4876a;color:#fff;padding:6px 20px;border-radius:4px;font-size:11px;font-weight:800;letter-spacing:1.5px;margin-bottom:20px}
+.p1-body{display:flex;gap:30px}
+.p1-left{flex:1}
+.p1-right{width:300px;flex-shrink:0}
+.p1-title{font-size:26px;font-weight:800;color:#2d4535;line-height:1.2;margin-bottom:8px}
+.p1-specs{font-size:13px;color:#c4876a;font-weight:700;margin-bottom:20px;font-style:italic}
+.p1-intro{font-size:12.5px;color:#444;line-height:1.75}
+.p1-intro strong{color:#2d4535}
+.p1-photos{background:#fff;border-radius:10px;padding:10px;border:1px solid #e0dcd7}
+.p1-photos img{max-width:100%;max-height:260px;border-radius:8px;display:block;margin:0 auto}
+.p1-photos-multi{display:flex;flex-wrap:wrap;gap:6px}
+.p1-photos-multi img{max-width:calc(50% - 3px);max-height:130px;border-radius:8px}
+.p1-equipo-label{margin-top:10px;text-align:center;border:1.5px solid #2d4535;border-radius:4px;padding:6px 12px;font-size:11px;font-weight:700;color:#2d4535;letter-spacing:1px;text-transform:uppercase}
+
+/* Page 2: Client Info + Badges + Tech Table start */
+.p2-content{padding:20px 40px}
+.p2-color-badge{display:inline-flex;align-items:center;gap:8px;background:#2d4535;color:#fff;padding:6px 18px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1.5px;margin-bottom:20px}
+.p2-color-dot{width:14px;height:14px;border-radius:50%;border:2px solid #fff}
+.p2-info-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:24px}
+.p2-info-box{border:1.5px solid #d5d0ca;border-radius:10px;padding:14px 16px;background:#fff}
+.p2-info-box .lbl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#888;margin-bottom:4px}
+.p2-info-box .val{font-size:14px;font-weight:700;color:#2d4535}
+.p2-stat-badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.p2-stat{border:1.5px solid #d5d0ca;border-radius:10px;padding:14px 20px;text-align:center;background:#fff;min-width:130px;flex:1}
+.p2-stat .num{font-size:28px;font-weight:900;color:#2d4535;line-height:1}
+.p2-stat .num sub{font-size:14px;font-weight:700}
+.p2-stat .lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#888;margin-top:4px}
+.p2-ficha-title{font-size:13px;font-weight:800;color:#2d4535;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.ficha-table{width:100%;border-collapse:collapse;font-size:12px}
+.ficha-table th{background:#2d4535;color:#fff;padding:10px 14px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.ficha-table td{padding:10px 14px;border-bottom:1px solid #e8e4e0;vertical-align:top}
+.ficha-table tr:nth-child(even) td{background:rgba(0,0,0,.02)}
+.ficha-table td:first-child{font-weight:700;color:#2d4535;width:25%}
+.ficha-table td:nth-child(2){color:#555;width:38%}
+.ficha-table td:last-child{color:#666;width:37%}
+
+/* Page 3: Tech table continued + Highlight boxes */
+.p3-content{padding:0 40px 20px}
+.p3-content .ficha-table td{padding:8px 14px}
+.p3-highlight{border:1.5px solid #d5d0ca;border-radius:12px;padding:20px 24px;margin:16px 0;background:#fff}
+.p3-highlight-icon{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:18px;margin-bottom:10px}
+.p3-highlight h4{font-size:15px;font-weight:800;color:#2d4535;margin-bottom:8px}
+.p3-highlight p{font-size:12px;color:#555;line-height:1.7}
+.p3-highlight strong{color:#2d4535}
+
+/* Page 4: Qué incluye + Stickers */
+.p4-content{padding:30px 40px}
+.p4-title{font-size:24px;font-weight:800;color:#2d4535;margin-bottom:6px}
+.p4-subtitle{font-size:13px;color:#888;margin-bottom:24px}
+.p4-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}
+.p4-card{border:1.5px solid #d5d0ca;border-radius:12px;padding:20px;background:#fff}
+.p4-card h4{font-size:14px;font-weight:800;color:#2d4535;margin-bottom:12px}
+.p4-card ul{list-style:none;padding:0}
+.p4-card li{font-size:12px;color:#555;padding:5px 0;padding-left:16px;position:relative;line-height:1.5}
+.p4-card li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:#c4876a}
+.p4-stickers{border:1.5px solid #d5d0ca;border-radius:12px;padding:20px 24px;background:#f5f1ec}
+.p4-stickers h4{font-size:15px;font-weight:800;color:#2d4535;margin-bottom:8px}
+.p4-stickers p{font-size:12px;color:#555;line-height:1.7;margin-bottom:12px}
+.p4-tags{display:flex;flex-wrap:wrap;gap:8px}
+.p4-tag{border:1.5px solid #2d4535;border-radius:20px;padding:6px 16px;font-size:11px;font-weight:700;color:#2d4535;background:#fff}
+
+/* Page 5: Service VIP + Conditions table */
+.p5-content{padding:20px 40px}
+.p5-service{border:1.5px solid #c4876a;border-radius:12px;padding:20px 24px;margin-bottom:20px;background:#fff}
+.p5-service h4{font-size:15px;font-weight:800;color:#c4876a;margin-bottom:8px}
+.p5-service p{font-size:12px;color:#555;line-height:1.7}
+.p5-service strong{color:#2d4535}
+.p5-service-badge{display:inline-block;background:#c4876a;color:#fff;padding:4px 14px;border-radius:4px;font-size:11px;font-weight:700;margin-top:10px}
+.p5-senales{border:1.5px solid #d5d0ca;border-radius:12px;padding:18px 24px;margin-bottom:24px;background:#fff}
+.p5-senales h4{font-size:15px;font-weight:800;color:#2d4535;margin-bottom:6px}
+.p5-senales p{font-size:12px;color:#555;line-height:1.7}
+.p5-cond-section{border-left:3px solid #c4876a;padding-left:24px}
+.p5-cond-title{font-size:22px;font-weight:800;color:#2d4535;margin-bottom:16px}
+.cond-table{width:100%;border-collapse:collapse;font-size:13px}
+.cond-table td{padding:12px 16px;border-bottom:1px solid #e8e4e0}
+.cond-table tr:nth-child(even) td{background:rgba(0,0,0,.02)}
+.cond-table td:first-child{font-weight:700;color:#2d4535;width:40%}
+.cond-table td:last-child{text-align:right;color:#444}
+.cond-table .precio-row td{font-size:16px;font-weight:900;background:rgba(196,135,106,.08)}
+.cond-table .precio-row td:first-child{color:#c4876a}
+.cond-table .precio-row td:last-child{color:#2d4535}
+
+/* Page 6: Inversión rentable + Propuesta incluye + Cierre */
+.p6-content{padding:20px 40px}
+.p6-inversion{margin-bottom:28px}
+.p6-inversion h3{font-size:22px;font-weight:800;color:#2d4535;margin-bottom:16px}
+.p6-inv-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 30px}
+.p6-inv-item{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#555;line-height:1.6;padding:4px 0}
+.p6-inv-check{color:#3a5e47;font-weight:900;font-size:16px;flex-shrink:0;margin-top:1px}
+.p6-incluye{margin-bottom:28px}
+.p6-incluye h4{font-size:12px;font-weight:800;color:#2d4535;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.p6-incluye-box{border:1.5px solid #d5d0ca;border-radius:12px;padding:18px 22px;background:#fff;font-size:12.5px;color:#555;line-height:1.8}
+.p6-cierre{border-top:2px solid #e8e4e0;padding-top:24px;margin-top:16px}
+.p6-cierre p{font-size:14px;color:#555;line-height:1.8;font-style:italic}
+.p6-cierre strong{color:#2d4535}
+
+/* Page 7: Firmas */
+.p7-content{padding:40px}
+.p7-firma-line{border-top:2px solid #2d4535;margin:80px 0 20px}
+.p7-firmas{display:flex;gap:40px}
+.p7-firma{flex:1}
+.p7-firma .nombre{font-size:16px;font-weight:800;color:#2d4535}
+.p7-firma .rol{font-size:13px;color:#888;margin-top:2px}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 24px;border-radius:12px;font-size:14px;font-weight:700;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Presupuestos DepiMóvil</h1>
+  <p>Generador de propuestas profesionales para equipos de depilación</p>
+</div>
+
+<div class="wrap">
+
+<div class="tabs-nav">
+  <button class="tab-btn on" data-tab="nuevo">Nuevo presupuesto</button>
+  <button class="tab-btn" data-tab="maquinas">Mis máquinas</button>
+  <button class="tab-btn" data-tab="historial">Historial</button>
+</div>
+
+<!-- TAB: NUEVO PRESUPUESTO -->
+<div class="tab-content on" data-panel="nuevo">
+
+  <div class="card">
+    <h3>1. Elegí el equipo</h3>
+    <div id="maquinas-seleccion"></div>
+  </div>
+
+  <div class="card">
+    <h3>2. Datos del cliente</h3>
+    <div class="campos-fila">
+      <div class="campo">
+        <label>Nombre / Razón social *</label>
+        <input type="text" id="cli-nombre" placeholder="Ej: María López">
+      </div>
+      <div class="campo">
+        <label>Empresa / Negocio</label>
+        <input type="text" id="cli-empresa" placeholder="Ej: Estética Bella">
+      </div>
+    </div>
+    <div class="campos-fila">
+      <div class="campo">
+        <label>Ciudad / Departamento *</label>
+        <input type="text" id="cli-ciudad" placeholder="Ej: Maldonado">
+      </div>
+      <div class="campo">
+        <label>Teléfono *</label>
+        <input type="tel" id="cli-telefono" placeholder="Ej: 099 123 456">
+      </div>
+    </div>
+    <div class="campos-fila">
+      <div class="campo">
+        <label>Dirección</label>
+        <input type="text" id="cli-direccion" placeholder="Ej: Joaquín Suárez">
+      </div>
+      <div class="campo">
+        <label>Email</label>
+        <input type="email" id="cli-email" placeholder="Ej: maria@email.com">
+      </div>
+    </div>
+    <div class="campos-fila">
+      <div class="campo">
+        <label>Modalidad</label>
+        <select id="cli-modalidad">
+          <option value="Venta de equipo" selected>Venta de equipo</option>
+          <option value="Alquiler">Alquiler</option>
+          <option value="Consignación">Consignación</option>
+          <option value="Plan de financiación">Plan de financiación</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label>Perfil</label>
+        <input type="text" id="cli-perfil" placeholder="Ej: Portátil · Multiciudad">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>3. Condiciones</h3>
+    <div class="condiciones-grid">
+      <div class="campo">
+        <label>Garantía</label>
+        <select id="cond-garantia">
+          <option value="6 meses">6 meses</option>
+          <option value="12 meses" selected>12 meses</option>
+          <option value="2 años">2 años</option>
+          <option value="3 años">3 años</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label>Entrega</label>
+        <select id="cond-entrega">
+          <option value="Inmediata">Inmediata</option>
+          <option value="A coordinar" selected>A coordinar</option>
+          <option value="3 a 5 días hábiles">3 a 5 días hábiles</option>
+          <option value="7 a 10 días hábiles">7 a 10 días hábiles</option>
+          <option value="15 a 20 días hábiles">15 a 20 días hábiles</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label>Forma de pago</label>
+        <select id="cond-pago">
+          <option value="100% contado contra entrega del equipo" selected>Contado contra entrega</option>
+          <option value="50% anticipo + 50% contra entrega">50% + 50%</option>
+          <option value="Financiación en cuotas">Financiación en cuotas</option>
+          <option value="A convenir">A convenir</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label>Validez</label>
+        <select id="cond-validez">
+          <option value="15 días">15 días</option>
+          <option value="30 días">30 días</option>
+          <option value="40 días" selected>40 días</option>
+          <option value="60 días">60 días</option>
+        </select>
+      </div>
+    </div>
+    <div class="campos-fila">
+      <div class="campo">
+        <label>Seña (%)</label>
+        <input type="number" id="cond-sena" min="0" max="100" step="5" value="0" placeholder="0">
+      </div>
+      <div class="campo">
+        <label>Soporte técnico</label>
+        <select id="cond-soporte">
+          <option value="De por vida" selected>De por vida</option>
+          <option value="12 meses">12 meses</option>
+          <option value="24 meses">24 meses</option>
+        </select>
+      </div>
+    </div>
+    <div class="campo">
+      <label>Capacitación</label>
+      <input type="text" id="cond-capacitacion" value="Funcionamiento, cuidados y protocolos" placeholder="Ej: Funcionamiento, cuidados y protocolos">
+    </div>
+    <div class="campo">
+      <label>Notas adicionales</label>
+      <textarea id="cond-notas" rows="2" placeholder="Ej: Incluye envío gratis, capacitación extra..."></textarea>
+    </div>
+  </div>
+
+  <div class="card" id="resumen-presupuesto" style="display:none">
+    <h3>Resumen</h3>
+    <div id="resumen-items"></div>
+    <div class="total-row">
+      <div class="label">TOTAL</div>
+      <div class="monto" id="resumen-total"></div>
+    </div>
+  </div>
+
+  <div class="acciones-presup">
+    <button class="btn btn-primary btn-block" onclick="generarPDF()">Generar Propuesta PDF</button>
+  </div>
+  <div class="acciones-presup" id="acciones-post" style="display:none">
+    <button class="btn btn-success" onclick="compartirWhatsApp()">Enviar por WhatsApp</button>
+    <button class="btn btn-outline" onclick="descargarPDF()">Descargar PDF</button>
+  </div>
+</div>
+
+<!-- TAB: MIS MÁQUINAS -->
+<div class="tab-content" data-panel="maquinas">
+  <div class="card">
+    <h3>Catálogo de máquinas</h3>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Cargá tus máquinas acá. Después las elegís al armar un presupuesto.</p>
+    <button class="btn btn-primary btn-sm" onclick="mostrarFormMaquina()">+ Agregar máquina</button>
+  </div>
+  <div class="card" id="form-maquina" style="display:none">
+    <h3 id="form-maq-titulo">Nueva máquina</h3>
+    <input type="hidden" id="maq-edit-id">
+    <div class="campos-fila">
+      <div class="campo"><label>Nombre *</label><input type="text" id="maq-nombre" placeholder="Ej: Diodo Láser de Escritorio"></div>
+      <div class="campo"><label>Modelo</label><input type="text" id="maq-modelo" placeholder="Ej: 1 Manipulo · 1200-1600W"></div>
+    </div>
+    <div class="campos-fila">
+      <div class="campo"><label>Precio (USD) *</label><input type="number" id="maq-precio" min="0" step="100" placeholder="6000"></div>
+    </div>
+    <div class="campo">
+      <label>Fotos del equipo</label>
+      <div class="upload-zone" id="upload-zone">
+        <input type="file" id="maq-fotos-file" multiple accept="image/jpeg,image/png,image/webp,image/gif" style="display:none">
+        <div style="font-size:28px;color:var(--verde);margin-bottom:4px">+</div>
+        <div style="font-size:13px;font-weight:700;color:var(--verde)">Subir fotos</div>
+        <div style="font-size:11px;color:var(--muted)">Podés seleccionar varias fotos a la vez (JPG, PNG, WebP)</div>
+      </div>
+      <div id="upload-progress"></div>
+      <div class="fotos-preview" id="fotos-preview"></div>
+      <div style="margin-top:10px">
+        <div class="collapsible-header" onclick="toggleFotosServer()">Elegir foto existente <span id="arrow-server">&#9656;</span></div>
+        <div class="collapsible-body" id="server-fotos-wrap">
+          <div class="server-fotos" id="server-fotos-list"></div>
+        </div>
+      </div>
+    </div>
+    <div class="campos-fila">
+      <div class="campo"><label>Tipo</label><select id="maq-tipo"><option value="Escritorio">Escritorio</option><option value="De pie">De pie</option></select></div>
+      <div class="campo"><label>Manipulos</label><input type="text" id="maq-manipulos" placeholder="Ej: 1 o 2 o 4"></div>
+    </div>
+    <div class="campos-fila">
+      <div class="campo"><label>Potencia</label><input type="text" id="maq-potencia" placeholder="Ej: 1200-1600W"></div>
+      <div class="campo"><label>Refrigeración TEC</label><input type="text" id="maq-refrigeracion" placeholder="Ej: TEC 500W"></div>
+    </div>
+    <div class="campos-fila">
+      <div class="campo"><label>Pantalla</label><input type="text" id="maq-pantalla" placeholder="Ej: 10.4&quot; táctil"></div>
+      <div class="campo"><label>Dimensiones</label><input type="text" id="maq-dimensiones" placeholder="Ej: 45 × 38 × 45 cm"></div>
+    </div>
+    <div class="campos-fila">
+      <div class="campo"><label>Peso</label><input type="text" id="maq-peso" placeholder="Ej: 28 kg"></div>
+      <div class="campo"><label>Descripción corta</label><input type="text" id="maq-descripcion" placeholder="Ej: Equipo compacto ideal..."></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="btn btn-primary" onclick="guardarMaquina()">Guardar</button>
+      <button class="btn btn-outline" onclick="cancelarFormMaquina()">Cancelar</button>
+    </div>
+  </div>
+  <div id="lista-maquinas"></div>
+</div>
+
+<!-- TAB: HISTORIAL -->
+<div class="tab-content" data-panel="historial">
+  <div class="card">
+    <h3>Presupuestos generados</h3>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px">Los últimos presupuestos que generaste.</p>
+  </div>
+  <div id="lista-historial"></div>
+</div>
+
+</div><!-- .wrap -->
+
+<!-- PDF RENDER CONTAINER (off-screen) -->
+<div id="pdf-container"></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'depimovil_maquinas_v2';
+const HISTORIAL_KEY = 'depimovil_presupuestos';
+let maquinasSeleccionadas = new Set();
+let preciosPersonalizados = {};
+let ultimoPDF = null;
+let formFotos = [];
+const API_BASE = '/presupuestos/api';
+let contadorPresup = parseInt(localStorage.getItem('depimovil_contador') || '0');
+
+// ═══════════════ TABS ═══════════════
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('on'));
+    document.querySelectorAll('.tab-content').forEach(p => p.classList.remove('on'));
+    btn.classList.add('on');
+    document.querySelector(`[data-panel="${btn.dataset.tab}"]`).classList.add('on');
+    if (btn.dataset.tab === 'maquinas') renderMaquinas();
+    if (btn.dataset.tab === 'historial') renderHistorial();
+    if (btn.dataset.tab === 'nuevo') renderSeleccion();
+  });
+});
+
+// ═══════════════ MÁQUINAS CRUD ═══════════════
+function getMaquinas() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+  catch { return []; }
+}
+function saveMaquinas(arr) { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); }
+
+function mostrarFormMaquina(id) {
+  const form = document.getElementById('form-maquina');
+  form.style.display = 'block';
+  document.getElementById('form-maq-titulo').textContent = id ? 'Editar máquina' : 'Nueva máquina';
+  const fields = ['nombre','modelo','precio','tipo','manipulos','potencia','refrigeracion','pantalla','dimensiones','peso','descripcion'];
+  if (id) {
+    const m = getMaquinas().find(x => x.id === id);
+    if (!m) return;
+    document.getElementById('maq-edit-id').value = id;
+    fields.forEach(f => { const el = document.getElementById('maq-'+f); if (el) el.value = m[f] || ''; });
+    formFotos = getFotos(m);
+  } else {
+    document.getElementById('maq-edit-id').value = '';
+    fields.forEach(f => { const el = document.getElementById('maq-'+f); if (el) el.value = ''; });
+    formFotos = [];
+  }
+  renderFotosPreview();
+  cerrarFotosServer();
+  form.scrollIntoView({ behavior: 'smooth' });
+}
+
+function cancelarFormMaquina() { document.getElementById('form-maquina').style.display = 'none'; formFotos = []; }
+
+function guardarMaquina() {
+  const nombre = document.getElementById('maq-nombre').value.trim();
+  const precio = parseFloat(document.getElementById('maq-precio').value);
+  if (!nombre || isNaN(precio)) { toast('Completá nombre y precio', 'error'); return; }
+
+  const maquinas = getMaquinas();
+  const editId = document.getElementById('maq-edit-id').value;
+  // Al editar se conservan los datos que el formulario no muestra (ondas, Nd:YAG, accesorios…).
+  const prev = editId ? (maquinas.find(x => x.id === editId) || {}) : {};
+  const data = { id: editId || Date.now().toString(36) };
+  ['nombre','modelo','precio','tipo','manipulos','potencia','refrigeracion','pantalla','dimensiones','peso','descripcion'].forEach(f => {
+    const el = document.getElementById('maq-'+f);
+    data[f] = f === 'precio' ? precio : (el ? el.value.trim() : '');
+  });
+  data.fotos = [...formFotos];
+  data.foto = data.fotos[0] || '';
+  data.disparos = prev.disparos || '100.000.000';
+  data.ondas = prev.ondas || '755 / 808 / 940 / 1064 nm';
+  data.frecuencia = prev.frecuencia || '10 Hz';
+  data.barras = prev.barras || 'Coherent USA';
+  data.accesorios = prev.accesorios || 'Reductor de zonas pequeñas · Gafas de protección (operadora y clienta) · Pedal de disparo · Llaves de encendido de repuesto · Manual y protocolos digitales';
+  if (prev.ondas_ndyag) data.ondas_ndyag = prev.ondas_ndyag;
+
+  if (editId) { const idx = maquinas.findIndex(x => x.id === editId); if (idx >= 0) maquinas[idx] = data; }
+  else maquinas.push(data);
+
+  saveMaquinas(maquinas);
+  cancelarFormMaquina();
+  renderMaquinas();
+  toast(editId ? 'Máquina actualizada' : 'Máquina agregada');
+}
+
+function borrarMaquina(id) {
+  if (!confirm('¿Borrar esta máquina?')) return;
+  saveMaquinas(getMaquinas().filter(x => x.id !== id));
+  maquinasSeleccionadas.delete(id);
+  renderMaquinas();
+  toast('Máquina eliminada');
+}
+
+function renderMaquinas() {
+  const cont = document.getElementById('lista-maquinas');
+  const maquinas = getMaquinas();
+  if (!maquinas.length) { cont.innerHTML = '<div class="card lista-vacia"><div class="ico">-</div><p>No tenés máquinas cargadas.</p></div>'; return; }
+  cont.innerHTML = maquinas.map(m => `
+    <div class="card">
+      <div class="maquina-card">
+        ${(m.fotos && m.fotos[0] || m.foto) ? `<img src="${esc(m.fotos ? m.fotos[0] : m.foto)}" alt="${esc(m.nombre)}" onerror="this.style.display='none'">` : ''}
+        <div class="info">
+          <h4>${esc(m.nombre)}</h4>
+          ${m.modelo ? `<div class="modelo">${esc(m.modelo)}</div>` : ''}
+          <div class="precio">US$ ${num(m.precio)}</div>
+          <div class="specs">${esc(m.tipo||'')} · ${esc(m.potencia||'')} · ${esc(m.refrigeracion||'')}</div>
+        </div>
+      </div>
+      <div class="maquina-acciones">
+        <button class="btn btn-outline btn-sm" onclick="mostrarFormMaquina('${m.id}')">Editar</button>
+        <button class="btn btn-danger btn-sm" onclick="borrarMaquina('${m.id}')">Borrar</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════ SELECCIÓN ═══════════════
+function renderSeleccion() {
+  const cont = document.getElementById('maquinas-seleccion');
+  const maquinas = getMaquinas();
+  if (!maquinas.length) { cont.innerHTML = '<div class="lista-vacia"><p>Primero cargá tus máquinas en "Mis máquinas".</p></div>'; return; }
+  cont.innerHTML = maquinas.map(m => `
+    <div class="check-item ${maquinasSeleccionadas.has(m.id)?'selected':''}" onclick="toggleMaquina('${m.id}')">
+      ${(m.fotos && m.fotos[0] || m.foto) ? `<img src="${esc(m.fotos ? m.fotos[0] : m.foto)}" alt="" onerror="this.style.display='none'">` : '<div style="width:55px;height:55px;background:var(--verde-claro);border-radius:8px;display:grid;place-items:center">?</div>'}
+      <div class="info"><b>${esc(m.nombre)}</b><small>${m.modelo||''}</small></div>
+      <div class="precio">US$ ${num(m.precio)}</div>
+    </div>
+  `).join('');
+  actualizarResumen();
+}
+
+function toggleMaquina(id) {
+  if (maquinasSeleccionadas.has(id)) maquinasSeleccionadas.delete(id);
+  else maquinasSeleccionadas.add(id);
+  renderSeleccion();
+}
+
+function actualizarResumen() {
+  const wrap = document.getElementById('resumen-presupuesto');
+  const items = document.getElementById('resumen-items');
+  const maquinas = getMaquinas();
+  const sel = maquinas.filter(m => maquinasSeleccionadas.has(m.id));
+  if (!sel.length) { wrap.style.display = 'none'; return; }
+  wrap.style.display = 'block';
+  items.innerHTML = sel.map(m => {
+    const precioActual = preciosPersonalizados[m.id] !== undefined ? preciosPersonalizados[m.id] : m.precio;
+    return `<div class="presup-item"><div><div class="nombre">${esc(m.nombre)}</div><div class="det">${m.modelo||''}</div></div><div style="display:flex;align-items:center;gap:6px"><span style="font-size:12px;color:var(--muted)">US$</span><input type="number" value="${precioActual}" min="0" step="100" style="width:90px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;font-size:15px;font-weight:900;color:var(--verde);text-align:right;font-family:inherit" onchange="cambiarPrecio('${m.id}',this.value)" oninput="recalcularTotal()"></div></div>`;
+  }).join('');
+  recalcularTotal();
+}
+function cambiarPrecio(id, val) {
+  preciosPersonalizados[id] = parseFloat(val) || 0;
+  recalcularTotal();
+}
+function recalcularTotal() {
+  const maquinas = getMaquinas();
+  const sel = maquinas.filter(m => maquinasSeleccionadas.has(m.id));
+  let total = 0;
+  sel.forEach(m => { total += preciosPersonalizados[m.id] !== undefined ? preciosPersonalizados[m.id] : m.precio; });
+  document.getElementById('resumen-total').textContent = `US$ ${num(total)}`;
+}
+
+// ═══════════════ GENERAR PDF ═══════════════
+function generarPDF() {
+  const maquinas = getMaquinas();
+  const sel = maquinas.filter(m => maquinasSeleccionadas.has(m.id));
+  const nombre = document.getElementById('cli-nombre').value.trim();
+  const ciudad = document.getElementById('cli-ciudad').value.trim();
+
+  if (!sel.length) { toast('Elegí al menos un equipo', 'error'); return; }
+  if (!nombre) { toast('Completá el nombre del cliente', 'error'); return; }
+  if (!ciudad) { toast('Completá la ciudad', 'error'); return; }
+
+  contadorPresup++;
+  localStorage.setItem('depimovil_contador', contadorPresup);
+  const year = new Date().getFullYear();
+  const numero = `DM-${year}-${String(contadorPresup).padStart(3,'0')}`;
+  const hoy = new Date();
+  const fecha = hoy.toLocaleDateString('es-UY', { day:'2-digit', month:'2-digit', year:'numeric' });
+
+  const empresa = document.getElementById('cli-empresa').value.trim();
+  const telefono = document.getElementById('cli-telefono').value.trim();
+  const email = document.getElementById('cli-email').value.trim();
+  const direccion = document.getElementById('cli-direccion').value.trim();
+  const perfil = document.getElementById('cli-perfil').value.trim();
+  const modalidad = document.getElementById('cli-modalidad').value;
+  const garantia = document.getElementById('cond-garantia').value;
+  const entrega = document.getElementById('cond-entrega').value;
+  const pago = document.getElementById('cond-pago').value;
+  const validez = document.getElementById('cond-validez').value;
+  const soporte = document.getElementById('cond-soporte').value;
+  const capacitacion = document.getElementById('cond-capacitacion').value.trim();
+  const notas = document.getElementById('cond-notas').value.trim();
+  const senaPct = parseInt(document.getElementById('cond-sena').value) || 0;
+
+  const m = sel[0];
+  const total = sel.reduce((s,x) => s + (preciosPersonalizados[x.id] !== undefined ? preciosPersonalizados[x.id] : x.precio), 0);
+  const senaMonto = total * senaPct / 100;
+  const saldoMonto = total - senaMonto;
+
+  const nombreDisplay = empresa ? `${empresa} - ${nombre}` : nombre;
+  const es4en1 = parseInt(m.manipulos) >= 4 || (m.nombre||'').includes('4 en 1') || (m.modelo||'').includes('IPL') || (m.modelo||'').includes('RF');
+  const tipoLabel = es4en1 ? (m.tipo === 'Escritorio' ? 'multitecnología escritorio' : 'multitecnología de pie') : (m.tipo === 'Escritorio' ? 'láser de escritorio' : 'láser de pie');
+  const tieneTatuajes = sel.some(x => (parseInt(x.manipulos) || 0) >= 2 || x.nombre.includes('Nd:YAG'));
+  // Equipos Diodo + Nd:YAG (2 manípulos): mismo presupuesto que el de diodo, más el argumento del Nd:YAG.
+  const esDual = tieneNdYag(m);
+  const ondasYag = m.ondas_ndyag || '532 / 1064 / 1320 nm';
+
+  let html = `<div class="pdf-wrap">`;
+
+  // ═══ PAGE 1: Cover ═══
+  const fotosP1 = getFotos(m);
+  html += `
+  <div class="pdf-page">
+    <div class="pdf-hdr">
+      <div style="display:flex;align-items:center;gap:16px">
+        <img src="logo_depimovil_new.jpg" alt="DepiMóvil" onerror="this.style.display='none'">
+        <div>
+          <div style="font-size:15px;font-weight:800">DEPIMÓVIL URUGUAY</div>
+          <div style="font-size:11px;opacity:.85">Presupuesto VIP &mdash; ${esc(nombre)}</div>
+        </div>
+      </div>
+      <div class="pdf-vip-badge">&#9733; VIP</div>
+    </div>
+    <div class="p1-content">
+      <div class="p1-badge">PRESUPUESTO VIP</div>
+      <div class="p1-body">
+        <div class="p1-left">
+          <div class="p1-title">Depilación definitiva<br>${esc(tipoLabel)}${tieneTatuajes ? ' y eliminación de tatuajes' : ''}</div>
+          <div class="p1-specs">${esc(m.nombre)} ${m.potencia ? esc(m.potencia)+' · ' : ''}${es4en1 ? 'Diodo · Nd:YAG · IPL · RF' : esDual ? 'Picosegundo · 2 manípulos · Cabezal helado TEC' : '4 Longitudes de onda · Cabezal helado TEC'}</div>
+          <div class="p1-intro">
+            <p>Esta propuesta fue pensada especialmente para la <strong>${esc(nombre)}</strong>, quien busca un equipo propio que se adapte a su ritmo de trabajo y a su movilidad entre ciudades.</p>
+            <br>
+            <p><strong>${esc(nombre)}</strong> viaja frecuentemente entre <strong>${esc(ciudad)} y otras ciudades</strong>, atendiendo clientas en distintos puntos. Por eso necesita un equipo ${m.tipo === 'Escritorio' ? 'portátil, liviano y de alta potencia' : 'robusto, de alta potencia y preparado para largas jornadas'} que pueda acompañarla sin complicaciones logísticas.${m.peso ? ' Con apenas <strong>'+esc(m.peso)+'</strong>' : ''}, este equipo ${m.tipo === 'Escritorio' ? 'de escritorio es la solución ideal para una profesional en movimiento' : 'de pie es la solución ideal para un centro estético profesional'}.</p>
+            <br>
+            <p>No se trata solo de adquirir un equipo. Se trata de contar con la libertad de trabajar donde y cuando quiera, con tecnología de punta, respaldo técnico permanente y la tranquilidad de saber que DepiMóvil estará presente antes, durante y después de cada jornada.</p>
+            <br>
+            <p>Será un placer acompañarte en esta decisión para que sea segura y suave.</p>
+          </div>
+        </div>
+        <div class="p1-right">
+          ${fotosP1.length ? `
+          <div class="p1-photos">
+            ${fotosP1.length === 1
+              ? `<img src="${esc(fotosP1[0])}" alt="${esc(m.nombre)}" onerror="this.style.display='none'">`
+              : `<div class="p1-photos-multi">${fotosP1.map(f => `<img src="${esc(f)}" alt="${esc(m.nombre)}" onerror="this.style.display='none'">`).join('')}</div>`
+            }
+          </div>` : ''}
+          <div class="p1-equipo-label">Equipo sugerido por DepiMóvil</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+  // ═══ PAGE 2: Client Info + Badges + Ficha Técnica start ═══
+  const fichaRows = buildFichaTecnica(m);
+  // En el dual, las filas del Nd:YAG van en la página 2 (tiene lugar) y la página 3 queda igual.
+  const corte = esDual ? 8 : 5;
+  const fichaFirst = fichaRows.slice(0, corte);
+  const fichaRest = fichaRows.slice(corte);
+  html += `
+  <div class="pdf-page">
+    <div class="p2-content" style="padding-top:30px">
+      <div class="p2-info-grid">
+        <div class="p2-info-box"><div class="lbl">COSMETÓLOGA</div><div class="val">${esc(nombre)}</div></div>
+        <div class="p2-info-box"><div class="lbl">CIUDAD / DEPTO.</div><div class="val">${esc(ciudad)}</div></div>
+        <div class="p2-info-box"><div class="lbl">DIRECCIÓN</div><div class="val">${esc(direccion || '-')}</div></div>
+        <div class="p2-info-box"><div class="lbl">TELÉFONO</div><div class="val">${esc(telefono || '-')}</div></div>
+        <div class="p2-info-box"><div class="lbl">MODALIDAD</div><div class="val">${esc(modalidad)}</div></div>
+        <div class="p2-info-box"><div class="lbl">PERFIL</div><div class="val">${esc(perfil || m.tipo + ' · ' + ciudad)}</div></div>
+      </div>
+      <div class="p2-stat-badges">
+        <div class="p2-stat"><div class="num" style="font-size:20px">${esc(m.potencia || '-')}</div><div class="lbl">Potencia</div></div>
+        <div class="p2-stat"><div class="num">${es4en1 ? '1' : '4'}</div><div class="lbl">Sist. Refrigeración</div></div>
+        <div class="p2-stat"><div class="num">${es4en1 ? '4' : '4'}</div><div class="lbl">${es4en1 ? 'Tecnologías' : 'Longitudes de Onda'}</div></div>
+        <div class="p2-stat"><div class="num" style="font-size:20px">100M</div><div class="lbl">Disparos</div></div>
+        ${m.peso ? `<div class="p2-stat"><div class="num">${esc(m.peso.replace(/[^\d]/g,''))}<sub>kg</sub></div><div class="lbl">Peso ${m.tipo === 'Escritorio' ? 'sin caja' : ''}</div></div>` : ''}
+      </div>
+      <div class="p2-ficha-title">FICHA TÉCNICA COMPLETA</div>
+      <table class="ficha-table">
+        <tr><th>Característica</th><th>Detalle Técnico</th><th>Beneficio Comercial</th></tr>
+        ${fichaFirst.join('')}
+      </table>
+      ${esDual ? `<div class="p3-highlight" style="margin-top:22px">
+        <div class="p3-highlight-icon" style="background:rgba(196,135,106,.1);color:#c4876a">&#10022;</div>
+        <h4>2 Tecnologías en 1 Equipo &mdash; Depilación + Tatuajes</h4>
+        <p>Además del <strong>Diodo Láser</strong> para depilación definitiva, este equipo suma un <strong>segundo manípulo Nd:YAG Picosegundo</strong> (${esc(ondasYag)}) para <strong>eliminación de tatuajes</strong> (color y oscuros), <strong>manchas pigmentarias</strong>, <strong>nevus</strong> y tratamiento <strong>Black Doll</strong>. Con un solo equipo ${esc(nombre)} amplía su carta de servicios y suma tratamientos de alto valor a su agenda.</p>
+      </div>` : ''}
+    </div>
+    <div class="pdf-footer"><span>DepiMóvil | Presupuesto VIP &mdash; ${esc(nombre)}</span><span>Página 2</span></div>
+  </div>`;
+
+  // ═══ PAGE 3: Ficha Técnica continued + Highlight boxes ═══
+  html += `
+  <div class="pdf-page">
+    <div class="p3-content" style="padding-top:20px">
+      <table class="ficha-table">
+        <tr><th>Característica</th><th>Detalle Técnico</th><th>Beneficio Comercial</th></tr>
+        ${fichaRest.join('')}
+      </table>
+      <div class="p3-highlight">
+        <div class="p3-highlight-icon" style="background:rgba(58,94,71,.1);color:#3a5e47">&#10052;</div>
+        ${es4en1 ? `<h4>4 Tecnologías en 1 Equipo &mdash; Multitratamiento</h4><p>Este equipo integra <strong>4 manipulos independientes</strong>: <strong>Diodo Láser</strong> (755+808+1064 nm) para depilación de todo fototipo, <strong>Nd:YAG Picosegundo</strong> (532/1064/1320 nm) para tatuajes y manchas, <strong>IPL/OPT</strong> (480/530/640 nm) para rejuvenecimiento y depilación por luz pulsada, y <strong>Radiofrecuencia RF</strong> con 3 cabezales (ojo, rostro y cuerpo) para reafirmación y reducción de arrugas.</p>` : `<h4>4 Sistemas de Refrigeración &mdash; Cabezal Helado</h4><p>El equipo cuenta con <strong>4 sistemas de enfriamiento</strong>: <strong>Zafiro</strong> (cristal de contacto frío), <strong>Fan Cooler</strong> (ventilación forzada), <strong>Agua</strong> (circuito cerrado) y <strong>TEC</strong> (tecnología termoeléctrica que congela el manipulo). El sistema TEC es el más importante: alcanza temperaturas bajo cero en la punta del cabezal, garantizando <strong>máximo confort para la paciente</strong> y protección total de la epidermis incluso a potencia máxima continua.</p>`}
+      </div>
+      <div class="p3-highlight">
+        <div class="p3-highlight-icon" style="background:rgba(196,135,106,.1);color:#c4876a">&#9992;</div>
+        <h4>${m.tipo === 'Escritorio' ? 'Portabilidad para profesionales en movimiento' : 'Potencia profesional para uso intensivo'}</h4>
+        <p>${m.tipo === 'Escritorio'
+          ? `Con solo <strong>${esc(m.peso || '15 kg')}</strong>, este equipo de escritorio fue diseñado para cosmetólogas como ${esc(nombre)} que <strong>viajan entre ${esc(ciudad)} y otras ciudades</strong>. Fácil de transportar, instalar y operar en cualquier gabinete o espacio de trabajo.`
+          : `Con <strong>${esc(m.potencia || 'alta potencia')}</strong> y refrigeración avanzada de <strong>${esc(m.refrigeracion || 'TEC')}</strong>, este equipo de pie está diseñado para <strong>jornadas intensivas</strong> en centros estéticos profesionales. Mayor área de cobertura, menor tiempo por sesión.`
+        }</p>
+      </div>
+    </div>
+    <div class="pdf-footer"><span>DepiMóvil | Presupuesto VIP &mdash; ${esc(nombre)}</span><span>Página 3</span></div>
+  </div>`;
+
+  // ═══ PAGE 4: Qué incluye + Stickers ═══
+  html += `
+  <div class="pdf-page">
+    <div class="p4-content">
+      <div class="p4-title">Qué incluye trabajar con DepiMóvil</div>
+      <div class="p4-subtitle">La propuesta vende estructura, soporte y crecimiento, no solo aparatología.</div>
+      <div class="p4-grid">
+        <div class="p4-card">
+          <h4>Respaldo técnico</h4>
+          <ul>
+            <li>Soporte antes, durante y después de cada jornada.</li>
+            <li>Respuesta rápida ante dudas operativas.</li>
+            <li>Criterio real de uso y asepsia profesional.</li>
+          </ul>
+        </div>
+        <div class="p4-card">
+          <h4>Formación y acompañamiento</h4>
+          <ul>
+            <li>Capacitación continua y seguimiento.</li>
+            <li>Orientación para ofrecer mejor el tratamiento.</li>
+            <li>Contención para avanzar con seguridad.</li>
+          </ul>
+        </div>
+        <div class="p4-card">
+          <h4>Comunidad y marketing</h4>
+          <ul>
+            <li>Acceso a Comunidad DepiMóvil.</li>
+            <li>Impulso comercial y marketing colaborativo.</li>
+            <li>Más valor percibido para el gabinete.</li>
+          </ul>
+        </div>
+        <div class="p4-card">
+          <h4>Ventaja para ${esc(nombre)}</h4>
+          <ul>
+            <li>${m.tipo === 'Escritorio' ? 'Equipo portátil para trabajar en múltiples ciudades.' : 'Equipo profesional de máxima potencia para su centro.'}</li>
+            <li>Imagen profesional sólida y servicio de alta demanda.</li>
+            <li>Opción escalable según agenda${m.tipo === 'Escritorio' ? ' y ubicación' : ''}.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="p4-stickers">
+        <h4>Stickers técnicos incluidos</h4>
+        <p>El equipo se entrega con <strong>stickers personalizados</strong> y varias opciones de repuesto con todos los detalles técnicos: especificaciones, longitud de onda, potencia, protocolos de uso y datos del equipo.</p>
+        <div class="p4-tags">
+          <div class="p4-tag">Potencia ${esc((m.potencia||'').split('-').pop()||'-')}</div>
+          <div class="p4-tag">${esc(m.ondas || '755 / 808 / 940 / 1064 nm')}</div>
+          ${es4en1 ? '<div class="p4-tag">Diodo · Nd:YAG · IPL · RF</div><div class="p4-tag">4 tecnologías en 1 equipo</div>' : '<div class="p4-tag">TEC · Zafiro · Fan Cooler · Agua</div><div class="p4-tag">4 sistemas de refrigeración</div>'}
+          ${esDual ? `<div class="p4-tag">Nd:YAG Picosegundo ${esc(ondasYag)}</div><div class="p4-tag">Diodo + Nd:YAG · 2 manípulos</div>` : ''}
+          <div class="p4-tag">${esc(m.disparos || '100M')} disparos</div>
+          <div class="p4-tag">Protocolo facial</div>
+          <div class="p4-tag">Protocolo corporal</div>
+          <div class="p4-tag">Datos del equipo</div>
+        </div>
+      </div>
+    </div>
+    <div class="pdf-footer"><span>DepiMóvil | Presupuesto VIP &mdash; ${esc(nombre)}</span><span>Página 4</span></div>
+  </div>`;
+
+  // ═══ PAGE 5: Service VIP + Condiciones comerciales ═══
+  html += `
+  <div class="pdf-page">
+    <div class="p5-content" style="padding-top:30px">
+      <div class="p5-service">
+        <h4>Plan de Service VIP</h4>
+        <p>Service técnico preventivo <strong>cada 6 meses</strong> para mantener el equipo en condiciones óptimas de rendimiento y seguridad.</p>
+        <p style="margin-top:8px"><strong>El primer service corre por cuenta de DepiMóvil</strong>, sin costo para ${esc(nombre)}. A partir del segundo, se coordina con la operadora a precio preferencial VIP.</p>
+        <div class="p5-service-badge">1er Service sin cargo</div>
+      </div>
+      <div class="p5-senales">
+        <h4>Señales de confianza</h4>
+        <p>Equipos habilitados MSP, acompañamiento comercial, soporte técnico visible y una comunidad que transforma la aparatología en una herramienta real de crecimiento.</p>
+      </div>
+      <div class="p5-cond-section">
+        <div class="p5-cond-title">Condiciones comerciales y logísticas</div>
+        <table class="cond-table">
+          <tr><td>Presupuesto N.°</td><td>${esc(numero)}</td></tr>
+          <tr><td>Fecha</td><td>${fecha}</td></tr>
+          <tr><td>Cliente</td><td>${esc(nombreDisplay)}</td></tr>
+          <tr><td>Moneda</td><td>USD (dólares)</td></tr>
+          <tr class="precio-row"><td>Precio de venta</td><td>USD ${num(total)}</td></tr>
+          ${senaPct > 0 ? `<tr><td>Seña</td><td>USD ${num(senaMonto)}</td></tr><tr><td>Saldo</td><td>USD ${num(saldoMonto)}</td></tr>` : ''}
+          <tr><td>Forma de pago</td><td>${esc(pago)}</td></tr>
+          <tr><td>Entrega estimada</td><td>${esc(entrega)}</td></tr>
+          <tr><td>Validez</td><td>${esc(validez)}</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="pdf-footer"><span>DepiMóvil | Presupuesto VIP &mdash; ${esc(nombre)}</span><span>Página 5</span></div>
+  </div>`;
+
+  // ═══ PAGE 6: Conditions cont. + Inversión + Propuesta incluye + Cierre ═══
+  html += `
+  <div class="pdf-page">
+    <div class="p6-content">
+      <div class="p5-cond-section" style="margin-bottom:28px">
+        <table class="cond-table">
+          <tr><td>Garantía</td><td>${esc(garantia)}</td></tr>
+          <tr><td>Soporte técnico</td><td>${esc(soporte)}</td></tr>
+          <tr><td>Service preventivo</td><td>Cada 6 meses · 1.° sin cargo</td></tr>
+          <tr><td>Capacitación</td><td>${esc(capacitacion)}</td></tr>
+        </table>
+      </div>
+      <div class="p6-inversion">
+        <h3>¿Por qué es una inversión rentable?</h3>
+        <div class="p6-inv-grid">
+          <div class="p6-inv-item"><span class="p6-inv-check">&#10004;</span><span>Permite trabajar diferentes fototipos y tipos de vello.</span></div>
+          <div class="p6-inv-item"><span class="p6-inv-check">&#10004;</span><span>Alta vida útil: ${esc(m.disparos || '100 millones')} de disparos.</span></div>
+          <div class="p6-inv-item"><span class="p6-inv-check">&#10004;</span><span>Amplía la cartera de servicios del centro estético.</span></div>
+          <div class="p6-inv-item"><span class="p6-inv-check">&#10004;</span><span>Cabezal refrigerado TEC para máximo confort.</span></div>
+          <div class="p6-inv-item"><span class="p6-inv-check">&#10004;</span><span>Reduce tiempos de sesión en zonas corporales amplias.</span></div>
+          <div class="p6-inv-item"><span class="p6-inv-check">&#10004;</span><span>${m.tipo === 'Escritorio' ? 'Portátil: trabajá en '+esc(ciudad)+' o donde necesites.' : 'Diseñado para uso profesional intensivo en centro.'}</span></div>
+          <div class="p6-inv-item"><span class="p6-inv-check">&#10004;</span><span>Service preventivo cada 6 meses, el primero sin cargo.</span></div>
+          <div class="p6-inv-item"><span class="p6-inv-check">&#10004;</span><span>Financiación disponible.</span></div>
+        </div>
+      </div>
+      <div class="p6-incluye">
+        <h4>LA PROPUESTA INCLUYE</h4>
+        <div class="p6-incluye-box">
+          Equipo completo ${m.tipo === 'Escritorio' ? 'ideal para transporte entre ciudades ('+esc(m.peso||'')+')' : 'profesional de alta potencia'} · Stickers técnicos personalizados con repuestos incluidos · Capacitación inicial · Protocolos de trabajo · Asesoramiento técnico · Garantía de ${esc(garantia)} · Service preventivo cada 6 meses (1.° sin cargo) · Servicio técnico y acompañamiento posventa de por vida${notas ? ' · ' + esc(notas) : ''}
+        </div>
+      </div>
+      <div class="p6-cierre">
+        <p><em>Quedamos a disposición para activar esta propuesta y acompañar a <strong>${esc(nombre)}</strong> en una incorporación ordenada, rentable y respaldada en <strong>${esc(ciudad)}</strong> y donde la lleve su trabajo.</em></p>
+      </div>
+    </div>
+    <div class="pdf-footer"><span>DepiMóvil | Presupuesto VIP &mdash; ${esc(nombre)}</span><span>Página 6</span></div>
+  </div>`;
+
+  // ═══ PAGE 7: Firmas ═══
+  html += `
+  <div class="pdf-page">
+    <div class="p7-content">
+      <div class="p7-firma-line"></div>
+      <div class="p7-firmas">
+        <div class="p7-firma">
+          <div class="nombre">Julieta Perlstein</div>
+          <div class="rol">Cosmetóloga</div>
+        </div>
+        <div class="p7-firma">
+          <div class="nombre">Jorge Martínez</div>
+          <div class="rol">Fundador &mdash; DepiMóvil</div>
+        </div>
+      </div>
+    </div>
+    <div class="pdf-footer"><span>DepiMóvil | Presupuesto VIP &mdash; ${esc(nombre)}</span><span>depimovil.live</span></div>
+  </div>`;
+
+  html += `</div>`;
+
+  // Render PDF
+  const container = document.getElementById('pdf-container');
+  container.innerHTML = html;
+  container.style.position = 'fixed';
+  container.style.left = '0';
+  container.style.top = '0';
+  container.style.zIndex = '-9999';
+  container.style.pointerEvents = 'none';
+
+  const el = container.querySelector('.pdf-wrap');
+
+  const filename = `Propuesta_DepiMovil_${nombre.replace(/\s+/g,'_')}_${numero}.pdf`;
+  const opt = {
+    margin: [0, 0, 0, 0],
+    filename,
+    image: { type: 'jpeg', quality: 0.95 },
+    html2canvas: { scale: 2, useCORS: true, allowTaint: true, width: 794, windowWidth: 794, scrollX: 0, scrollY: 0, x: 0, y: 0 },
+    jsPDF: { unit: 'px', format: [794, 1123], orientation: 'portrait', hotfixes: ['px_scaling'] },
+    pagebreak: { mode: [] }
+  };
+
+  toast('Generando propuesta...');
+
+  setTimeout(() => {
+    html2pdf().set(opt).from(el).toPdf().get('pdf').then(pdf => {
+      ultimoPDF = { pdf, filename, numero, nombre, total };
+      container.innerHTML = '';
+      document.getElementById('acciones-post').style.display = 'flex';
+      guardarHistorial({ numero, fecha, nombre, empresa, telefono, total, maquinas: sel.map(x=>x.nombre).join(', ') });
+      toast('Propuesta generada correctamente');
+    });
+  }, 500);
+}
+
+function getFotos(m) {
+  if (m.fotos && m.fotos.length) return m.fotos;
+  if (m.foto) return [m.foto];
+  return [];
+}
+
+function buildFotosGallery(m) {
+  const fotos = getFotos(m);
+  if (!fotos.length) return '';
+  const cls = fotos.length === 1 ? 'single' : 'multi';
+  const imgs = fotos.map(f => `<img src="${esc(f)}" alt="${esc(m.nombre)}" onerror="this.style.display='none'">`).join('');
+  return `<div class="p1-photos ${cls}">${imgs}</div>`;
+}
+
+// Diodo + Nd:YAG de 2 manípulos (no los 4 en 1, que tienen su propio texto).
+function tieneNdYag(m) {
+  const es4 = parseInt(m.manipulos) >= 4 || (m.nombre||'').includes('4 en 1') || (m.modelo||'').includes('IPL') || (m.modelo||'').includes('RF');
+  return !es4 && ((m.nombre||'').includes('Nd:YAG') || (m.modelo||'').includes('Nd:YAG'));
+}
+function buildFichaTecnica(m) {
+  const dual = tieneNdYag(m), ondasYag = m.ondas_ndyag || '532 / 1064 / 1320 nm';
+  const rows = [
+    ['Tecnología', 'Láser diodo profesional de ' + (m.tipo||'escritorio').toLowerCase() + (dual ? ' + Nd:YAG Picosegundo' : ''), dual ? 'Depilación definitiva y eliminación de tatuajes en un solo equipo.' : 'Tratamientos rápidos, progresivos y confortables.'],
+    ['Longitudes de onda', m.ondas || '755 / 808 / 940 / 1064 nm', 'Mayor versatilidad para diferentes fototipos y tipos de vello.'],
+    ['Potencia', m.potencia || '-', 'Optimiza los tiempos de trabajo y la productividad por jornada.'],
+    ['Vida útil', (m.disparos || '100.000.000') + ' disparos', 'Menor costo operativo y mayor retorno de inversión.'],
+    ['Barras láser', m.barras || 'Coherent USA', 'Mayor estabilidad, precisión y durabilidad del sistema.'],
+    ...(dual ? [
+      ['Manípulo Nd:YAG', 'Nd:YAG Picosegundo · ' + ondasYag, 'Suma tratamientos de alto valor sin comprar otro equipo.'],
+      ['Tatuajes', 'Eliminación de tatuajes de color y oscuros', 'Servicio muy demandado y de ticket alto.'],
+      ['Manchas y Black Doll', 'Manchas pigmentarias, nevus y tratamiento Black Doll', 'Amplía la carta de servicios del gabinete.'],
+    ] : []),
+    ['Refrigeración', '4 sistemas: Zafiro + Fan Cooler + Agua + TEC', 'Protección de la piel y máximo confort durante la sesión.'],
+    ['Sistema TEC', 'Cabezal helado — congela el manipulo', 'Permite alta potencia con mínima sensación de dolor.'],
+    ['Zafiro', 'Cristal de zafiro en la punta del cabezal', 'Contacto frío directo con la piel para mayor protección.'],
+    ['Fan Cooler', 'Ventilación forzada del sistema interno', 'Mantiene temperatura estable en uso continuo prolongado.'],
+    ['Refrigeración por agua', 'Circuito cerrado de agua destilada', 'Disipa el calor del cabezal de forma eficiente y silenciosa.'],
+    ['Pantalla', m.pantalla || 'Táctil de alta resolución', 'Operación intuitiva y configuración rápida.'],
+    ['Modos de trabajo', 'Barrido continuo y disparo puntual', 'Adaptable a zonas pequeñas y grandes superficies.'],
+    ['Cabezal', 'Refrigerado TEC, ergonómico, con sensor de contacto', 'Mayor precisión en bozo, mentón, cavado y zonas reducidas.'],
+    ['Formato', m.tipo === 'Escritorio' ? 'Escritorio portátil' : 'De pie profesional', m.tipo === 'Escritorio' ? 'Ideal para cosmetólogas que trabajan en varias ciudades.' : 'Ideal para centros estéticos con alta demanda.'],
+  ];
+  if (m.dimensiones) rows.push(['Dimensiones', m.dimensiones, 'Formato robusto, moderno y apto para uso intensivo.']);
+  if (m.peso) rows.push(['Peso', m.peso, m.tipo === 'Escritorio' ? 'Fácil transporte entre ciudades.' : 'Estabilidad durante el uso.']);
+  rows.push(['Aplicación', 'Rostro y cuerpo, todos los fototipos (I a VI)', 'Amplía la oferta de servicios y el ticket promedio.']);
+  return rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`);
+}
+
+function descargarPDF() {
+  if (!ultimoPDF) return;
+  ultimoPDF.pdf.save(ultimoPDF.filename);
+}
+
+function compartirWhatsApp() {
+  if (!ultimoPDF) return;
+  const tel = document.getElementById('cli-telefono').value.trim().replace(/\D/g, '');
+  const msg = encodeURIComponent(
+    `Hola ${ultimoPDF.nombre}!\n\n` +
+    `Te envío la propuesta *${ultimoPDF.numero}* por un total de *US$ ${num(ultimoPDF.total)}*.\n\n` +
+    `Cualquier consulta estamos a las órdenes.\n\n` +
+    `DepiMóvil - Soluciones Integrales para Estéticas`
+  );
+  window.open(tel ? `https://wa.me/${tel}?text=${msg}` : `https://wa.me/?text=${msg}`, '_blank');
+}
+
+// ═══════════════ HISTORIAL ═══════════════
+function getHistorial() {
+  try { return JSON.parse(localStorage.getItem(HISTORIAL_KEY)) || []; } catch { return []; }
+}
+function guardarHistorial(entry) {
+  const h = getHistorial();
+  h.unshift(entry);
+  if (h.length > 50) h.length = 50;
+  localStorage.setItem(HISTORIAL_KEY, JSON.stringify(h));
+}
+function renderHistorial() {
+  const cont = document.getElementById('lista-historial');
+  const h = getHistorial();
+  if (!h.length) { cont.innerHTML = '<div class="card lista-vacia"><p>Todavía no generaste presupuestos.</p></div>'; return; }
+  cont.innerHTML = h.map(x => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <b>${esc(x.nombre)}</b>${x.empresa ? ` · ${esc(x.empresa)}` : ''}
+          <div style="font-size:12px;color:var(--muted)">${esc(x.maquinas)}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">${esc(x.fecha)} · ${esc(x.numero)}</div>
+        </div>
+        <div style="font-size:18px;font-weight:900;color:var(--verde);white-space:nowrap">US$ ${num(x.total)}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════ HELPERS ═══════════════
+function esc(s) { const d = document.createElement('div'); d.textContent = s||''; return d.innerHTML; }
+function num(n) { return Number(n).toLocaleString('es-UY', { minimumFractionDigits: 0, maximumFractionDigits: 0 }); }
+function toast(msg, tipo) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.background = tipo === 'error' ? 'var(--rojo)' : 'var(--ink)';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ═══════════════ UPLOAD FOTOS ═══════════════
+(function initUploadZone() {
+  const zone = document.getElementById('upload-zone');
+  const fileInput = document.getElementById('maq-fotos-file');
+  if (!zone || !fileInput) return;
+
+  zone.addEventListener('click', () => fileInput.click());
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault();
+    zone.classList.remove('dragover');
+    if (e.dataTransfer.files.length) subirFotos(e.dataTransfer.files);
+  });
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files.length) subirFotos(fileInput.files);
+    fileInput.value = '';
+  });
+})();
+
+async function subirFotos(files) {
+  const prog = document.getElementById('upload-progress');
+  prog.innerHTML = `<div class="upload-progress">Subiendo ${files.length} foto${files.length > 1 ? 's' : ''}...</div>`;
+
+  const fd = new FormData();
+  for (const f of files) fd.append('fotos', f, f.name);
+
+  try {
+    const res = await fetch(API_BASE + '/upload', { method: 'POST', body: fd });
+    const data = await res.json();
+    if (data.ok && data.files.length) {
+      data.files.forEach(f => { if (!formFotos.includes(f)) formFotos.push(f); });
+      renderFotosPreview();
+      toast(`${data.files.length} foto(s) subida(s)`);
+    } else {
+      toast(data.error || 'Error al subir', 'error');
+    }
+  } catch (e) {
+    toast('Error de conexión al subir', 'error');
+  }
+  prog.innerHTML = '';
+}
+
+function renderFotosPreview() {
+  const cont = document.getElementById('fotos-preview');
+  if (!formFotos.length) { cont.innerHTML = ''; return; }
+  cont.innerHTML = formFotos.map((f, i) => `
+    <div class="foto-thumb">
+      <img src="${esc(f)}" alt="" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22><rect fill=%22%23eee%22 width=%2280%22 height=%2280%22/><text x=%2240%22 y=%2244%22 text-anchor=%22middle%22 fill=%22%23999%22 font-size=%2210%22>?</text></svg>'">
+      <button class="remove" onclick="quitarFoto(${i})" title="Quitar">&times;</button>
+    </div>
+  `).join('') + `<div style="width:100%;font-size:11px;color:var(--muted);margin-top:4px">${formFotos.length} foto${formFotos.length > 1 ? 's' : ''} seleccionada${formFotos.length > 1 ? 's' : ''}</div>`;
+}
+
+function quitarFoto(idx) {
+  formFotos.splice(idx, 1);
+  renderFotosPreview();
+  actualizarServerFotosSel();
+}
+
+function toggleFotosServer() {
+  const wrap = document.getElementById('server-fotos-wrap');
+  const arrow = document.getElementById('arrow-server');
+  if (wrap.classList.contains('open')) {
+    wrap.classList.remove('open');
+    arrow.innerHTML = '&#9656;';
+  } else {
+    wrap.classList.add('open');
+    arrow.innerHTML = '&#9662;';
+    cargarFotosServer();
+  }
+}
+
+function cerrarFotosServer() {
+  const wrap = document.getElementById('server-fotos-wrap');
+  const arrow = document.getElementById('arrow-server');
+  if (wrap) wrap.classList.remove('open');
+  if (arrow) arrow.innerHTML = '&#9656;';
+}
+
+async function cargarFotosServer() {
+  const cont = document.getElementById('server-fotos-list');
+  cont.innerHTML = '<div style="font-size:12px;color:var(--muted)">Cargando...</div>';
+  try {
+    const res = await fetch(API_BASE + '/list');
+    const data = await res.json();
+    const fotos = (data.files || []).filter(f => !f.startsWith('logo_') && !f.startsWith('og.'));
+    if (!fotos.length) { cont.innerHTML = '<div style="font-size:12px;color:var(--muted)">No hay fotos en el servidor.</div>'; return; }
+    cont.innerHTML = fotos.map(f => `
+      <div class="server-foto ${formFotos.includes(f)?'sel':''}" onclick="toggleServerFoto('${esc(f)}')" title="${esc(f)}">
+        <img src="${esc(f)}" alt="" onerror="this.parentElement.style.display='none'">
+      </div>
+    `).join('');
+  } catch (e) {
+    cont.innerHTML = '<div style="font-size:12px;color:var(--rojo)">Error al cargar fotos.</div>';
+  }
+}
+
+function toggleServerFoto(filename) {
+  const idx = formFotos.indexOf(filename);
+  if (idx >= 0) formFotos.splice(idx, 1);
+  else formFotos.push(filename);
+  renderFotosPreview();
+  actualizarServerFotosSel();
+}
+
+function actualizarServerFotosSel() {
+  document.querySelectorAll('.server-foto').forEach(el => {
+    const img = el.querySelector('img');
+    if (!img) return;
+    const fname = img.getAttribute('src');
+    el.classList.toggle('sel', formFotos.includes(fname));
+  });
+}
+
+// ═══════════════ INIT ═══════════════
+renderSeleccion();
+
+if (!localStorage.getItem(STORAGE_KEY)) {
+  saveMaquinas([
+    {
+      id:'maq1', nombre:'Diodo Láser de Escritorio', modelo:'1 Manipulo · 1200-1600W', precio:6000,
+      foto:'equipo.png', fotos:['equipo.png'], tipo:'Escritorio', manipulos:'1', potencia:'1200-1600W',
+      disparos:'100.000.000', ondas:'755 / 808 / 940 / 1064 nm', frecuencia:'10 Hz',
+      refrigeracion:'TEC 500W', pantalla:'10.4" táctil', barras:'Coherent USA',
+      dimensiones:'45 × 38 × 45 cm', peso:'28 kg',
+      accesorios:'Reductor de zonas pequeñas · Gafas de protección (operadora y clienta) · Pedal de disparo · Llaves de encendido de repuesto · Manual y protocolos digitales',
+      descripcion:'Equipo compacto de escritorio ideal para espacios reducidos.'
+    },
+    {
+      id:'maq2', nombre:'Diodo Láser de Pie', modelo:'1 Manipulo · 1600-1800W', precio:9000,
+      foto:'equipo_diodo_pie.webp', fotos:['equipo_diodo_pie.webp'], tipo:'De pie', manipulos:'1', potencia:'1600-1800W',
+      disparos:'100.000.000', ondas:'755 / 808 / 940 / 1064 nm', frecuencia:'10 Hz',
+      refrigeracion:'TEC 650W', pantalla:'15" táctil', barras:'Coherent USA',
+      dimensiones:'62 × 62 × 140 cm', peso:'80 kg',
+      accesorios:'Reductor de zonas pequeñas · Manípulo adicional · Gafas de protección (operadora y clienta) · Pedal de disparo · Llaves de encendido de repuesto · Manual y protocolos digitales',
+      descripcion:'Equipo profesional de pie ideal para largas jornadas y resistente a cambios de temperatura.'
+    },
+    {
+      id:'maq3', nombre:'Diodo + Nd:YAG Escritorio', modelo:'2 Manipulos · Escritorio', precio:6500,
+      foto:'equipo_dual_escritorio.jpg', fotos:['equipo_dual_escritorio.jpg','equipo_dual_escritorio_2en1.jpg','WhatsApp_Image_2026-10-18_at_5.20.36_PM__mve9xb1ma011e8.jpeg','manipulo_alma.jpg'], tipo:'Escritorio', manipulos:'2', potencia:'1200-1600W',
+      disparos:'100.000.000', ondas:'755 / 808 / 940 / 1064 nm', frecuencia:'10 Hz',
+      refrigeracion:'TEC 500W', pantalla:'12" táctil', barras:'Coherent USA',
+      dimensiones:'55 × 50 × 120 cm', peso:'65 kg',
+      accesorios:'Reductor de zonas pequeñas · Gafas de protección (operadora y clienta) · Pedal de disparo · Llaves de encendido de repuesto · Manual y protocolos digitales',
+      descripcion:'Equipo dual con Diodo Láser + Nd:YAG para depilación y eliminación de tatuajes.'
+    },
+    {
+      id:'maq4', nombre:'Diodo + Nd:YAG Grande', modelo:'2 Manipulos · Equipo Grande', precio:10000,
+      foto:'equipo_diodo_ndyag.jpg', fotos:['equipo_diodo_ndyag.jpg'], tipo:'De pie', manipulos:'2', potencia:'1600-1800W',
+      disparos:'100.000.000', ondas:'755 / 808 / 940 / 1064 nm', frecuencia:'10 Hz',
+      refrigeracion:'TEC 650W', pantalla:'15" táctil', barras:'Coherent USA',
+      dimensiones:'62 × 62 × 140 cm', peso:'85 kg',
+      accesorios:'Reductor de zonas pequeñas · Manípulo adicional · Gafas de protección (operadora y clienta) · Pedal de disparo · Llaves de encendido de repuesto · Manual y protocolos digitales',
+      descripcion:'Equipo grande de alta potencia con 2 manipulos para depilación y eliminación de tatuajes.'
+    },
+    {
+      id:'maq5', nombre:'4 en 1 Escritorio', modelo:'4 Manipulos · Diodo+Nd:YAG+IPL+RF', precio:8000,
+      foto:'equipo_4en1_escritorio.webp', fotos:['equipo_4en1_escritorio.webp'], tipo:'Escritorio', manipulos:'4', potencia:'1200-1600W',
+      disparos:'100.000.000', ondas:'755 / 808 / 1064 nm · 532 / 1320 nm (Nd:YAG) · 480 / 530 / 640 nm (IPL) · RF', frecuencia:'10 Hz',
+      refrigeracion:'TEC 500W', pantalla:'10.4" táctil', barras:'Coherent USA',
+      dimensiones:'50 × 42 × 48 cm', peso:'35 kg',
+      accesorios:'Reductor de zonas pequeñas · Gafas de protección (operadora y clienta) · Pedal de disparo · Llaves de encendido de repuesto · Manual y protocolos digitales',
+      descripcion:'Equipo compacto multitecnología con 4 manipulos independientes:\n\n▸ Diodo Láser triple longitud de onda (755 + 808 + 1064 nm): depilación definitiva para todo fototipo. Spot 1,2 × 2,0 cm². Refrigeración TEC por contacto continuo. Modo punto fijo y deslizante.\n\n▸ Nd:YAG Picosegundo (532 / 1064 / 1320 nm): eliminación de tatuajes (color y oscuros), manchas pigmentarias, nevus y tratamiento Black Doll.\n\n▸ IPL/OPT (480 / 530 / 640 nm): depilación por luz pulsada, rejuvenecimiento dérmico y aclarado de manchas.\n\n▸ Radiofrecuencia RF — 3 cabezales (ojo, rostro y cuerpo): reafirmación dérmica, mejora del contorno facial, reducción de líneas y arrugas.\n\nZonas de tratamiento: línea del cabello, rostro, labios, cuello, brazos, manos, cuerpo, bikini, piernas y pies.'
+    },
+    {
+      id:'maq6', nombre:'4 en 1 Grande', modelo:'4 Manipulos · Diodo+Nd:YAG+IPL+RF', precio:12000,
+      foto:'equipo_4en1_grande.webp', fotos:['equipo_4en1_grande.webp'], tipo:'De pie', manipulos:'4', potencia:'1600-1800W',
+      disparos:'100.000.000', ondas:'755 / 808 / 1064 nm · 532 / 1320 nm (Nd:YAG) · 480 / 530 / 640 nm (IPL) · RF', frecuencia:'10 Hz',
+      refrigeracion:'TEC 650W', pantalla:'15" táctil', barras:'Coherent USA',
+      dimensiones:'65 × 62 × 140 cm', peso:'90 kg',
+      accesorios:'Reductor de zonas pequeñas · Manípulo adicional · Gafas de protección (operadora y clienta) · Pedal de disparo · Llaves de encendido de repuesto · Manual y protocolos digitales',
+      descripcion:'Equipo de pie multitecnología con 4 manipulos independientes, diseñado para centros estéticos de alta demanda:\n\n▸ Diodo Láser triple longitud de onda (755 + 808 + 1064 nm): depilación definitiva para todo fototipo. Refrigeración TEC de alta potencia. Modo punto fijo y deslizante.\n\n▸ Nd:YAG Picosegundo (532 / 1064 / 1320 nm): eliminación de tatuajes (color y oscuros), manchas pigmentarias, nevus y tratamiento Black Doll.\n\n▸ IPL/OPT (480 / 530 / 640 nm): depilación por luz pulsada, rejuvenecimiento dérmico y aclarado de manchas.\n\n▸ Radiofrecuencia RF — 3 cabezales (ojo, rostro y cuerpo): reafirmación dérmica, mejora del contorno facial, reducción de líneas y arrugas.\n\nZonas de tratamiento: línea del cabello, rostro, labios, cuello, brazos, manos, cuerpo, bikini, piernas y pies.'
+    }
+  ]);
+  renderSeleccion();
+}
+
+// Los equipos se guardan en cada navegador: estos cambios se aplican una sola vez en cada uno al abrir la app.
+const DUAL_ESCRITORIO = {
+  nombre:'Diodo + Nd:YAG Escritorio', modelo:'2 Manipulos · Escritorio', precio:6500, tipo:'Escritorio', manipulos:'2',
+  ondas_ndyag:'532 / 1064 / 1320 nm',
+  descripcion:'Equipo de escritorio con 2 manípulos independientes:\n\n▸ Diodo Láser: depilación definitiva para todo fototipo. Refrigeración TEC por contacto continuo. Modo punto fijo y deslizante.\n\n▸ Nd:YAG Picosegundo (532 / 1064 / 1320 nm): eliminación de tatuajes (color y oscuros), manchas pigmentarias, nevus y tratamiento Black Doll.'
+};
+(function actualizarCatalogo() {
+  let v = 0;
+  try { v = parseInt(localStorage.getItem('depimovil_catalogo_v') || '0') || 0; } catch (e) { return; }
+  if (v >= 2) return;
+  const arr = getMaquinas();
+  const m = arr.find(x => x.id === 'maq3');
+  if (m) {
+    if (v < 1) Object.assign(m, DUAL_ESCRITORIO);
+    // v2 (Jorge, 2026-11-25): fotos nuevas del equipo, primero. La imagen 2in1 vieja (misma foto, menor calidad) se reemplaza.
+    const nuevas = ['equipo_dual_escritorio.jpg', 'equipo_dual_escritorio_2en1.jpg'];
+    const resto = (m.fotos || []).filter(f => !nuevas.includes(f) && f !== 'WhatsApp_Image_2026-10-18_at_5.20.35_PM_mveai8nf609ccc.jpeg');
+    m.fotos = [...nuevas, ...resto];
+    m.foto = m.fotos[0];
+  }
+  saveMaquinas(arr);
+  localStorage.setItem('depimovil_catalogo_v', '2');
+  renderSeleccion();
+})();
+</script>
+
+</body>
+</html>
 # exit 0
