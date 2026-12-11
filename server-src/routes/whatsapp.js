@@ -22,6 +22,7 @@ const pool = require('../utils/db');
 const { getSession, setSession, clearSession } = require('../utils/wa_sessions');
 const { enviarMensaje, enviarBotones, enviarLista, obtenerQR, crearInstancia } = require('../utils/wa_sender');
 const { getPendientes, marcarEnviado } = require('../utils/wa_queue');
+const { agenteActivo, atenderConAgente } = require('../utils/agente_ia');
 const { auth, requireRole } = require('../middleware/auth');
 
 const router = express.Router();
@@ -304,6 +305,10 @@ router.post('/', async (req, res) => {
     for (const incoming of mensajes) {
       if (!incoming.phone) continue;
       await registrarMensajeEntrante(incoming);
+
+      if (incoming.texto && agenteActivo(incoming.phone)) {
+        if (await atenderConAgente(incoming.phone, incoming.texto)) continue;
+      }
 
       if (!incoming.texto) {
         if (isBotMode()) {
