@@ -1,5 +1,83 @@
-# run 8cad29a9f7bf 2026-12-03T17:27:03Z
-7
-web -> 200
-1
+# run 066f9af2ff51 2026-12-14T18:15:03Z
+== nginx miequipo
+== pm2
+depimovil-api /opt/depimovil-api online
+presupuestos-upload /var/www/presupuestos online
+agendamovil /var/www/depimovil.live/agendamovil online
+omniroute /root online
+== carpetas candidatas
+/root/backup-manual-agenda-20260928-235740
+/var/www/manual-agenda
+== git en API CRM
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+backups
+count_wa_queue.js
+evolution_pairing_code.js
+evolution_status_qr.js
+inspect_tables.js
+migrations
+node_modules
+package.json
+package-lock.json
+q.js
+README.md
+routes
+run_ensure_auth_tables.js
+save_evolution_qr.js
+scripts
+{src
+src
+uploads
+automation_engine.js
+db.js
+ensure_auth_tables.js
+wa_ai_agent.js
+wa_queue.js
+wa_sender.js
+wa_sender.js.bak-antes-resumenes
+wa_sessions.js
+wa_watchdog.js
+wa_watchdog.js.bak-v1-20261018
+== claves en .env API (solo nombres)
+PORT
+NODE_ENV
+
+DB_HOST
+DB_PORT
+DB_NAME
+DB_USER
+DB_PASS
+
+JWT_SECRET
+JWT_EXPIRES_IN
+
+WA_PHONE_ID
+WA_TOKEN
+WA_MODO
+WA_VERIFY_TOKEN
+
+CORS_ORIGINS
+
+DATABASE_URL
+JWT_EXPIRES
+EVOLUTION_INST
+
+EVOLUTION_URL
+
+EVOLUTION_KEY
+
+LEADS_WEBHOOK_URL
+LEADS_WEBHOOK_SECRET
+PRESUPUESTOS_KEY
+ALERTAS_KEY
+
+OMNIROUTE_URL
+OMNIROUTE_API_KEY
+WA_AI_MODEL
+WA_INBOUND_MODE
+WA_AUTO_REPLY
+== git en /app3
+main
+origin	git@github.com:JORGEMARTINEZSASTRE/depimovil-crm1.git (fetch)
 # exit 0
