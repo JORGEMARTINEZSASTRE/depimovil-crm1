@@ -1,83 +1,29 @@
-# run 066f9af2ff51 2026-12-14T18:15:03Z
-== nginx miequipo
-== pm2
-depimovil-api /opt/depimovil-api online
-presupuestos-upload /var/www/presupuestos online
-agendamovil /var/www/depimovil.live/agendamovil online
-omniroute /root online
-== carpetas candidatas
-/root/backup-manual-agenda-20260928-235740
-/var/www/manual-agenda
-== git en API CRM
+# run b6606ea25db2 2026-12-14T18:17:03Z
+5:        proxy_pass http://127.0.0.1:3005;
+12:    listen 443 ssl; # managed by Certbot
+25:    listen 80;
+puerto=3005
+pid=340077
+cwd=/var/www/apps/depimovil-app
+/usr/bin/node server.js 
+0::/system.slice/depimovil-app.service
+evolution_api 127.0.0.1:8080->8080/tcp evoapicloud/evolution-api:latest
+evolution_postgres 5432/tcp postgres:15
+evolution_redis 6379/tcp redis:7-alpine
+nocodb 0.0.0.0:3003->8080/tcp, [::]:3003->8080/tcp nocodb/nocodb:latest
+n8n 0.0.0.0:5678->5678/tcp, [::]:5678->5678/tcp n8nio/n8n
+total 252
+drwxr-xr-x   6 root root  4096 Nov 29 15:43 .
+drwxr-xr-x   5 root root  4096 Nov 29 02:08 ..
+drwx------   8 root root  4096 Dec  1 21:04 backups
+drwxr-xr-x   2 root root  4096 Dec 14 18:06 data
+drwxr-xr-x 188 root root  4096 Nov 29 02:03 node_modules
+-rw-r--r--   1 root root   298 Nov 29 02:03 package.json
+-rw-r--r--   1 root root 86845 Nov 29 02:03 package-lock.json
+drwxr-xr-x   3 root root  4096 Nov 29 15:43 public
+-rw-r--r--   1 root root 64911 Dec  1 21:04 server.js
+-rw-r--r--   1 root root 34846 Nov 21 21:45 server.js.bak-20261121-1845
+-rw-r--r--   1 root root 35332 Nov 21 22:37 server.js.bak-20261121-v2
 fatal: not a git repository (or any of the parent directories): .git
-fatal: not a git repository (or any of the parent directories): .git
-backups
-count_wa_queue.js
-evolution_pairing_code.js
-evolution_status_qr.js
-inspect_tables.js
-migrations
-node_modules
-package.json
-package-lock.json
-q.js
-README.md
-routes
-run_ensure_auth_tables.js
-save_evolution_qr.js
-scripts
-{src
-src
-uploads
-automation_engine.js
-db.js
-ensure_auth_tables.js
-wa_ai_agent.js
-wa_queue.js
-wa_sender.js
-wa_sender.js.bak-antes-resumenes
-wa_sessions.js
-wa_watchdog.js
-wa_watchdog.js.bak-v1-20261018
-== claves en .env API (solo nombres)
-PORT
-NODE_ENV
-
-DB_HOST
-DB_PORT
-DB_NAME
-DB_USER
-DB_PASS
-
-JWT_SECRET
-JWT_EXPIRES_IN
-
-WA_PHONE_ID
-WA_TOKEN
-WA_MODO
-WA_VERIFY_TOKEN
-
-CORS_ORIGINS
-
-DATABASE_URL
-JWT_EXPIRES
-EVOLUTION_INST
-
-EVOLUTION_URL
-
-EVOLUTION_KEY
-
-LEADS_WEBHOOK_URL
-LEADS_WEBHOOK_SECRET
-PRESUPUESTOS_KEY
-ALERTAS_KEY
-
-OMNIROUTE_URL
-OMNIROUTE_API_KEY
-WA_AI_MODEL
-WA_INBOUND_MODE
-WA_AUTO_REPLY
-== git en /app3
-main
-origin	git@github.com:JORGEMARTINEZSASTRE/depimovil-crm1.git (fetch)
-# exit 0
+7.4M	/var/www/apps/depimovil-app
+# exit 1
