@@ -1,9 +1,14 @@
-# deploy presupuestos: criterio de compra abierto + seña 1 / seña 2 / total contra entrega
-set -e
-D=/var/www/presupuestos
-[ "$(md5sum < $D/index.html | cut -c1-32)" = "2a2986c95b5d62424616bd353f1bcc86" ] || { echo "index.html cambió desde la lectura; no se toca"; exit 1; }
-cp $D/index.html $D/index.html.bak-$(date +%Y%m%d-%H%M)-antes-criterio-senas
-cp /root/ops-runner/ops/presup_index.html $D/index.html
-grep -c "cli-criterio\|cond-sena1\|cond-sena2" $D/index.html
-echo "web -> $(curl -s -o /dev/null -w '%{http_code}' https://depimovil.live/presupuestos/)"
-curl -s https://depimovil.live/presupuestos/ | grep -c "Criterio de compra de la clienta"
+# relevamiento (solo lectura): donde esta Mi Equipo y estado del agente IA
+echo "== nginx miequipo"
+grep -rl "miequipo" /etc/nginx/sites-enabled/ 2>/dev/null | while read f; do grep -nE "server_name|root|proxy_pass" "$f"; done
+echo "== pm2"
+pm2 jlist 2>/dev/null | python3 -c "import json,sys;[print(p['name'],p['pm2_env'].get('pm_cwd'),p['pm2_env'].get('status')) for p in json.load(sys.stdin)]"
+echo "== carpetas candidatas"
+ls -d /opt/* /var/www/* /root/* 2>/dev/null | grep -iE "equipo|reserv|agenda"
+echo "== git en API CRM"
+cd /opt/depimovil-api 2>/dev/null && { git rev-parse --abbrev-ref HEAD 2>&1; git remote -v 2>&1 | head -2; ls; ls src/utils 2>/dev/null | head -30; }
+echo "== claves en .env API (solo nombres)"
+cut -d= -f1 /opt/depimovil-api/.env 2>/dev/null | grep -v '^#'
+echo "== git en /app3"
+cd /app3 && git rev-parse --abbrev-ref HEAD 2>&1 && git remote -v | head -1
+# version 1 14-12
