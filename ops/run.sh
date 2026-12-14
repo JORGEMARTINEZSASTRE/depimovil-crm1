@@ -1,14 +1,9 @@
-# relevamiento (solo lectura): donde esta Mi Equipo y estado del agente IA
-echo "== nginx miequipo"
-grep -rl "miequipo" /etc/nginx/sites-enabled/ 2>/dev/null | while read f; do grep -nE "server_name|root|proxy_pass" "$f"; done
-echo "== pm2"
-pm2 jlist 2>/dev/null | python3 -c "import json,sys;[print(p['name'],p['pm2_env'].get('pm_cwd'),p['pm2_env'].get('status')) for p in json.load(sys.stdin)]"
-echo "== carpetas candidatas"
-ls -d /opt/* /var/www/* /root/* 2>/dev/null | grep -iE "equipo|reserv|agenda"
-echo "== git en API CRM"
-cd /opt/depimovil-api 2>/dev/null && { git rev-parse --abbrev-ref HEAD 2>&1; git remote -v 2>&1 | head -2; ls; ls src/utils 2>/dev/null | head -30; }
-echo "== claves en .env API (solo nombres)"
-cut -d= -f1 /opt/depimovil-api/.env 2>/dev/null | grep -v '^#'
-echo "== git en /app3"
-cd /app3 && git rev-parse --abbrev-ref HEAD 2>&1 && git remote -v | head -1
-# version 1 14-12
+# relevamiento 2 (solo lectura): ubicar Mi Equipo
+echo "== nginx/caddy con miequipo"
+grep -rn "miequipo" /etc/nginx /etc/caddy 2>/dev/null | head
+echo "== server_names"
+grep -rhn "server_name" /etc/nginx/ 2>/dev/null | sort -u | head -40
+echo "== DNS miequipo"; getent hosts miequipo.depimovil.live
+echo "== puertos escuchando"; ss -ltnp | awk '{print $4,$6}' | head -30
+for d in /var/www/manual-agenda /var/www/depimovil.live/agendamovil; do echo "== $d"; ls $d | head -20; cd $d && git remote -v 2>&1 | head -1; grep -l "Mi Equipo\|miequipo" -r . --include=*.html --include=*.js 2>/dev/null | grep -v node_modules | head -5; done
+# v2
