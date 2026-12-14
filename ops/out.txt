@@ -1,92 +1,83 @@
-# run 9f5bd2c9a1ce 2026-12-14T18:16:04Z
-== nginx/caddy con miequipo
-/etc/nginx/sites-available/depimovil-app:2:    server_name miequipo.depimovil.live;
-/etc/nginx/sites-available/depimovil-app:13:    ssl_certificate /etc/letsencrypt/live/miequipo.depimovil.live/fullchain.pem; # managed by Certbot
-/etc/nginx/sites-available/depimovil-app:14:    ssl_certificate_key /etc/letsencrypt/live/miequipo.depimovil.live/privkey.pem; # managed by Certbot
-/etc/nginx/sites-available/depimovil-app:20:    if ($host = miequipo.depimovil.live) {
-/etc/nginx/sites-available/depimovil-app:26:    server_name miequipo.depimovil.live;
-== server_names
-12:    server_name www.depimovil.live;
-15:    server_name omniroute.depimovil.live;
-17:scgi_param  SERVER_NAME        $server_name;
-17:uwsgi_param  SERVER_NAME        $server_name;
-20:    server_name portal.depimovil.live;
-22:    server_name cumpleanos.depimovil.live;
-22:    server_name mapa.depimovil.live;
-23:fastcgi_param  SERVER_NAME        $server_name;
-23:    server_name crm.depimovil.live;
-23:	# server_names_hash_bucket_size 64;
-24:fastcgi_param  SERVER_NAME        $server_name;
-24:	# server_name_in_redirect off;
-24:    server_name n8n.depimovil.live;
-25:    server_name postventa.depimovil.live;
-26:    server_name depimovil.live;
-26:    server_name miequipo.depimovil.live;
-27:    return 301 https://$server_name$request_uri;
-28:    server_name wa.depimovil.live;
-2:    server_name admin.depimovil.live;
-2:    server_name crm.depimovil.live;
-2:    server_name cumpleanos.depimovil.live;
-2:    server_name mapa.depimovil.live;
-2:    server_name miequipo.depimovil.live;
-2:    server_name n8n.depimovil.live;
-2:    server_name postventa.depimovil.live;
-2:    server_name wa.depimovil.live;
-33:    server_name depimovil.live;
-34:    server_name admin.depimovil.live;
-34:    server_name crm.depimovil.live;
-3:    server_name api.depimovil.live;
-46:	server_name _;
-47:    server_name crm.depimovil.live;
-5:    server_name www.depimovil.live;
-83:#	server_name example.com;
-8:    server_name omniroute.depimovil.live;
-9:    return 301 https://$server_name$request_uri;
-== DNS miequipo
-65.21.153.147   miequipo.depimovil.live
-== puertos escuchando
-Local Peer
-0.0.0.0:3003 users:(("docker-proxy",pid=1555,fd=8))
-127.0.0.54:53 users:(("systemd-resolve",pid=1384154,fd=17))
-127.0.0.1:8080 users:(("docker-proxy",pid=1649,fd=8))
-127.0.0.1:20131 users:(("omniroute
-127.0.0.1:20128 users:(("omniroute
-127.0.0.1:20132 users:(("omniroute
-0.0.0.0:443 users:(("nginx",pid=1384196,fd=7),("nginx",pid=1384195,fd=7),("nginx",pid=1384193,fd=7))
-127.0.0.1:3099 users:(("node",pid=2144963,fd=21))
-0.0.0.0:80 users:(("nginx",pid=1384196,fd=8),("nginx",pid=1384195,fd=8),("nginx",pid=1384193,fd=8))
-0.0.0.0:22 users:(("sshd",pid=1384155,fd=3),("systemd",pid=1,fd=290))
-127.0.0.1:3018 users:(("node",pid=2144939,fd=21))
-127.0.0.1:3017 users:(("node",pid=2144941,fd=21))
-0.0.0.0:5678 users:(("docker-proxy",pid=1616,fd=8))
-127.0.0.53%lo:53 users:(("systemd-resolve",pid=1384154,fd=15))
-*:3012 users:(("node",pid=2144928,fd=21))
-*:3013 users:(("node",pid=1672554,fd=24))
-*:3014 users:(("node",pid=1672565,fd=24))
-*:3015 users:(("node",pid=1688647,fd=24))
-*:3008 users:(("node",pid=1672595,fd=24))
-*:3009 users:(("node",pid=1672582,fd=24))
-*:3010 users:(("node",pid=1717076,fd=24))
-*:3011 users:(("node",pid=1609446,fd=24))
-*:3020 users:(("node
-*:3016 users:(("node",pid=3967523,fd=25))
-*:3004 users:(("node
-*:3005 users:(("node",pid=340077,fd=25))
-*:3006 users:(("node",pid=1672590,fd=24))
-*:3007 users:(("node",pid=1672545,fd=24))
-*:3001 users:(("node",pid=457213,fd=22))
-== /var/www/manual-agenda
-index.html
-niveles.html
-og-manual.png
-registro.png
+# run 066f9af2ff51 2026-12-14T18:15:03Z
+== nginx miequipo
+== pm2
+depimovil-api /opt/depimovil-api online
+presupuestos-upload /var/www/presupuestos online
+agendamovil /var/www/depimovil.live/agendamovil online
+omniroute /root online
+== carpetas candidatas
+/root/backup-manual-agenda-20260928-235740
+/var/www/manual-agenda
+== git en API CRM
 fatal: not a git repository (or any of the parent directories): .git
-== /var/www/depimovil.live/agendamovil
-backend
-docs
+fatal: not a git repository (or any of the parent directories): .git
+backups
+count_wa_queue.js
+evolution_pairing_code.js
+evolution_status_qr.js
+inspect_tables.js
+migrations
 node_modules
 package.json
+package-lock.json
+q.js
 README.md
-TODO.md
-origin	git@github.com:JORGEMARTINEZSASTRE/AgendaMovil.git (fetch)
+routes
+run_ensure_auth_tables.js
+save_evolution_qr.js
+scripts
+{src
+src
+uploads
+automation_engine.js
+db.js
+ensure_auth_tables.js
+wa_ai_agent.js
+wa_queue.js
+wa_sender.js
+wa_sender.js.bak-antes-resumenes
+wa_sessions.js
+wa_watchdog.js
+wa_watchdog.js.bak-v1-20261018
+== claves en .env API (solo nombres)
+PORT
+NODE_ENV
+
+DB_HOST
+DB_PORT
+DB_NAME
+DB_USER
+DB_PASS
+
+JWT_SECRET
+JWT_EXPIRES_IN
+
+WA_PHONE_ID
+WA_TOKEN
+WA_MODO
+WA_VERIFY_TOKEN
+
+CORS_ORIGINS
+
+DATABASE_URL
+JWT_EXPIRES
+EVOLUTION_INST
+
+EVOLUTION_URL
+
+EVOLUTION_KEY
+
+LEADS_WEBHOOK_URL
+LEADS_WEBHOOK_SECRET
+PRESUPUESTOS_KEY
+ALERTAS_KEY
+
+OMNIROUTE_URL
+OMNIROUTE_API_KEY
+WA_AI_MODEL
+WA_INBOUND_MODE
+WA_AUTO_REPLY
+== git en /app3
+main
+origin	git@github.com:JORGEMARTINEZSASTRE/depimovil-crm1.git (fetch)
 # exit 0
