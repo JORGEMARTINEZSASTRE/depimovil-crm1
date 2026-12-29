@@ -63,6 +63,20 @@ function getProvider() {
   return 'none';
 }
 
+// Últimos textos enviados por el sistema, para no confundirlos con los de una persona.
+const recientes = new Map();
+const claveEnvio = (phone, text) => `${normalizePhone(phone)}|${String(text || '').trim()}`;
+
+function recordarEnvio(phone, text) {
+  const ahora = Date.now();
+  for (const [k, t] of recientes) if (ahora - t > 10 * 60 * 1000) recientes.delete(k);
+  recientes.set(claveEnvio(phone, text), ahora);
+}
+
+function enviadoPorSistema(phone, text) {
+  return recientes.has(claveEnvio(phone, text));
+}
+
 /**
  * Envía un mensaje de texto simple.
  * @param {string} to   - Número destino (cualquier formato uruguayo)
@@ -82,6 +96,8 @@ async function enviarMensaje(to, text) {
     console.log(`📱 [WA SIMULACION] → ${phone}\n${text}\n`);
     return { ok: true, simulado: true, phone };
   }
+
+  recordarEnvio(phone, text);
 
   const provider = getProvider();
   if (provider === 'none') {
@@ -311,4 +327,5 @@ async function crearInstancia() {
   }
 }
 
-module.exports = { enviarMensaje, enviarBotones, enviarLista, normalizePhone, obtenerQR, crearInstancia };
+module.exports = {
+  enviadoPorSistema, enviarMensaje, enviarBotones, enviarLista, normalizePhone, obtenerQR, crearInstancia };

@@ -20,7 +20,8 @@
 const express = require('express');
 const pool = require('../utils/db');
 const { getSession, setSession, clearSession } = require('../utils/wa_sessions');
-const { enviarMensaje, enviarBotones, enviarLista, obtenerQR, crearInstancia } = require('../utils/wa_sender');
+const botEstado = require('../utils/wa_bot_estado');
+const { enviarMensaje, enviadoPorSistema, enviarBotones, enviarLista, obtenerQR, crearInstancia } = require('../utils/wa_sender');
 const { getPendientes, marcarEnviado } = require('../utils/wa_queue');
 const { auth, requireRole } = require('../middleware/auth');
 
@@ -105,6 +106,8 @@ router.post('/send', auth, requireRole('superadmin', 'operaciones', 'comercial')
     if (!result.ok) {
       return res.status(502).json({ error: result.error || 'No se pudo enviar WhatsApp', result });
     }
+    // Escribió una persona desde el CRM: el bot se calla en esa conversación.
+    await pausarBot(telefono).catch(err => console.error('WA pausa error:', err.message));
     res.json({ ok: true, ...result });
   } catch (err) {
     console.error('WA send error:', err);
@@ -298,6 +301,9 @@ router.post('/', async (req, res) => {
   res.sendStatus(200);
 
   try {
+    // Si Julieta (o alguien del equipo) contestó desde el teléfono, el bot se pausa.
+    for (const phone of extractHumanReplies(req.body)) await pausarBot(phone);
+
     const mensajes = extractIncomingMessages(req.body);
     if (!mensajes.length) return; // No es un mensaje entrante (puede ser status update)
 
@@ -305,14 +311,10 @@ router.post('/', async (req, res) => {
       if (!incoming.phone) continue;
       await registrarMensajeEntrante(incoming);
 
-      if (!incoming.texto) {
-        if (isBotMode()) {
-          await enviarMensaje(incoming.phone, '📝 Por ahora solo puedo procesar mensajes de texto. Escribime lo que necesitás.');
-        }
-        continue;
-      }
-
       if (!isBotMode()) continue;
+      const pausado = await botEstado.registrarEntrada(normalizeWhatsappDigits(incoming.phone));
+      if (!incoming.texto) continue; // audios, fotos, etc.: los ve una persona
+      if (pausado && !esPedidoDeMenu(incoming.texto)) continue;
       await procesarMensaje(incoming.phone, incoming.texto);
     }
 
@@ -324,8 +326,40 @@ router.post('/', async (req, res) => {
 // ═══════════════════════════════════
 // CONVERSATION ENGINE
 // ═══════════════════════════════════
+function normalizarTexto(texto) {
+  return String(texto || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+}
+
+function esPedidoDeMenu(texto) {
+  return normalizarTexto(texto) === 'menu';
+}
+
+// Pide hablar con alguien del equipo.
+function pidePersona(input) {
+  return input === 'soporte'
+    || /\b(hablar|comunicar(me|se)?|contactar(me|se)?|pasame|pasas|comunicame|atienda|atender)\b.*\b(juli|julieta|jorge|paula|alguien|persona|humano|asesora?)\b/.test(input);
+}
+
+// Le está hablando a Julieta.
+function nombraAJulieta(input) {
+  return /\b(juli|julieta)\b/.test(input);
+}
+
+async function pausarBot(phone) {
+  const norm = normalizeWhatsappDigits(phone);
+  if (!norm) return;
+  clearSession(phone);
+  clearSession(norm);
+  await botEstado.pausar(norm);
+}
+
+async function enviarMenuUnaVez(phone, op) {
+  if (await botEstado.reclamarMenu(normalizeWhatsappDigits(phone))) await enviarMenu(phone, op);
+}
+
 async function procesarMensaje(phone, texto) {
-  const input = texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  const input = normalizarTexto(texto);
+  const phoneNorm = normalizeWhatsappDigits(phone);
   const session = getSession(phone);
 
   const accionAdmin = await procesarRevisionOperadoraAdmin(phone, texto);
@@ -335,6 +369,7 @@ async function procesarMensaje(phone, texto) {
   const operadora = await buscarOperadora(phone);
 
   if (!operadora) {
+    if (!(await botEstado.reclamarMenu(phoneNorm))) return; // ya se le avisó
     await enviarMensaje(phone,
       `👋 Hola, soy el asistente de *DepiMóvil*.\n\n` +
       `No encontré tu número en nuestro sistema. Si sos operadora de DepiMóvil, ` +
@@ -344,8 +379,23 @@ async function procesarMensaje(phone, texto) {
     return;
   }
 
-  // ─── Comandos globales (funcionan en cualquier momento) ───
-  if (['cancelar', 'salir', 'volver', 'menu', 'menú'].includes(input)) {
+  // ─── Pide el menú: también reactiva el bot si estaba en pausa ───
+  if (input === 'menu') {
+    clearSession(phone);
+    await botEstado.reactivar(phoneNorm);
+    return await enviarMenu(phone, operadora);
+  }
+
+  // ─── Habla con una persona: el bot se apaga ───
+  if (pidePersona(input)) {
+    await pausarBot(phone);
+    await enviarMensaje(phone, 'Dale, te dejo con el equipo 🙌');
+    return;
+  }
+  if (nombraAJulieta(input)) return await pausarBot(phone);
+
+  // ─── Comandos globales ───
+  if (session && ['cancelar', 'salir', 'volver'].includes(input)) {
     clearSession(phone);
     return await enviarMenu(phone, operadora);
   }
@@ -366,8 +416,12 @@ async function procesarMensaje(phone, texto) {
 
   // ─── Sin sesión: interpretar intención ───
   if (['hola', 'buenas', 'buen dia', 'buen día', 'buenas tardes', 'buenas noches', 'hi', 'ola'].some(s => input.includes(s))) {
-    return await enviarMenu(phone, operadora);
+    return await enviarMenuUnaVez(phone, operadora);
   }
+
+  // 1/2/3 son opciones solo si el menú es reciente; si no, son parte de una charla.
+  if (['1', '2', '3'].includes(input) && !(await botEstado.menuReciente(phoneNorm))) return;
+  if (input === '3') return await enviarAyuda(phone, operadora);
 
   if (['agendar', 'reservar', 'turno', 'quiero', 'necesito', '1'].includes(input) || input.includes('agendar') || input.includes('reservar')) {
     return await iniciarAgendamiento(phone, operadora);
@@ -377,8 +431,8 @@ async function procesarMensaje(phone, texto) {
     return await enviarReservas(phone, operadora);
   }
 
-  // No entendí
-  await enviarMenu(phone, operadora);
+  // No entendí: menú solo si es el primer contacto; después, silencio.
+  await enviarMenuUnaVez(phone, operadora);
 }
 
 // ═══════════════════════════════════
@@ -684,6 +738,28 @@ function extractIncomingMessages(payload) {
     ...extractMetaMessages(payload),
     ...extractEvolutionMessages(payload),
   ];
+}
+
+/** Teléfonos de operadoras a las que les respondió una persona (no el bot). */
+function extractHumanReplies(payload) {
+  const phones = [];
+  // Meta: mensajes escritos desde la app WhatsApp Business (coexistencia).
+  for (const entry of payload?.entry || []) {
+    for (const change of entry.changes || []) {
+      for (const eco of change.value?.message_echoes || []) if (eco.to) phones.push(eco.to);
+    }
+  }
+  // Evolution: fromMe incluye lo que manda el propio sistema, así que se descarta.
+  if (String(payload?.event || '').toLowerCase() === 'messages.upsert') {
+    const items = Array.isArray(payload.data) ? payload.data : [payload.data];
+    for (const item of items) {
+      const jid = String(item?.key?.remoteJid || '');
+      if (!item?.key?.fromMe || !jid || jid.endsWith('@g.us')) continue;
+      const phone = jid.split('@')[0];
+      if (!enviadoPorSistema(phone, extractEvolutionText(item.message || {}, item))) phones.push(phone);
+    }
+  }
+  return phones;
 }
 
 function extractMetaMessages(payload) {
